@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Small Devices, Big Impact</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--green-dark:#1a3320;--green-mid:#2d5a3d;--green-light:#4a8c5c;--cream:#f5f0e8;--rust:#8b3a2a;--gold:#c9a84c;--fox:#e8762a;--text:#1a1a1a;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:var(--text);overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(26,51,32,0.95);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.4rem 1rem;padding:.7rem 1.5rem;border-bottom:1px solid rgba(201,168,76,.35);}
+nav a{color:var(--cream);text-decoration:none;font-weight:600;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .7rem;border-radius:3px;transition:background .2s,color .2s;white-space:nowrap;}
+nav a:hover,nav a.active{background:var(--gold);color:var(--green-dark);}
+
+/* PAGES */
+.page{display:none;position:relative;}.page.active{display:block;}
+
+/* ══ HOME ══ */
+#home{position:relative;width:100%;height:100vh;overflow:hidden;
+  background:linear-gradient(180deg,#4a90b8 0%,#a8d4e8 44%,#b8d98a 51%,#2d5a3d 51%,#1a3320 100%);}
+#home.active{display:flex;align-items:center;justify-content:center;}
+
+/* clouds */
+.cloud{position:absolute;background:rgba(255,255,255,.82);border-radius:50px;}
+.cloud::before,.cloud::after{content:'';position:absolute;background:rgba(255,255,255,.82);border-radius:50%;}
+.c1{width:140px;height:34px;top:13%;left:7%;animation:drift 18s ease-in-out infinite alternate;}
+.c1::before{width:56px;height:56px;top:-24px;left:18px;}.c1::after{width:40px;height:40px;top:-14px;left:60px;}
+.c2{width:100px;height:26px;top:21%;left:61%;animation:drift 23s ease-in-out infinite alternate-reverse;}
+.c2::before{width:42px;height:42px;top:-18px;left:14px;}.c2::after{width:30px;height:30px;top:-11px;left:42px;}
+.c3{width:78px;height:20px;top:8%;left:38%;animation:drift 20s ease-in-out infinite alternate;}
+.c3::before{width:32px;height:32px;top:-14px;left:10px;}.c3::after{width:22px;height:22px;top:-8px;left:32px;}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(28px)}}
+.sun{position:absolute;top:9%;right:11%;width:52px;height:52px;background:radial-gradient(circle,#ffe57a,#f5c93a);border-radius:50%;box-shadow:0 0 28px 10px rgba(255,220,80,.35);}
+
+/* Hot air balloon */
+.balloon-wrap{position:absolute;top:8%;left:-160px;z-index:15;animation:balloonFloat 40s linear infinite;}
+@keyframes balloonFloat{
+  0%{left:-160px;top:8%;}
+  25%{top:5%;}
+  50%{top:9%;}
+  75%{top:4%;}
+  100%{left:110%;top:7%;}
+}
+.balloon-bob{animation:bob 3s ease-in-out infinite;}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+
+/* Hero text */
+.hero-banner{position:relative;z-index:20;text-align:center;padding:0 1.5rem;margin-top:-6vh;}
+.hero-slogan{font-family:'Playfair Display',serif;font-size:clamp(2.8rem,8vw,5.5rem);font-weight:900;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.4);line-height:1.05;}
+.hero-sub{margin-top:.6rem;font-size:clamp(1rem,2.5vw,1.25rem);color:rgba(255,255,255,.9);font-weight:300;letter-spacing:.04em;text-shadow:0 2px 8px rgba(0,0,0,.25);}
+.hero-joke{display:block;margin-top:.7rem;font-size:.85rem;color:rgba(255,255,255,.72);font-style:italic;letter-spacing:.02em;}
+
+/* Forest */
+.forest{position:absolute;bottom:0;left:0;right:0;height:50%;pointer-events:none;display:flex;align-items:flex-end;}
+.tg{display:flex;align-items:flex-end;position:absolute;bottom:0;}
+.tr{display:flex;flex-direction:column;align-items:center;margin:0 2px;}
+.tc,.tc2{width:0;height:0;border-left:solid transparent;border-right:solid transparent;border-bottom:solid;}
+.tc2{margin-top:-8px;}
+.tk{background:#5c3d1a;}
+
+/* Animals — JS-driven, no CSS keyframes */
+.animal-layer{position:absolute;bottom:0;left:0;right:0;pointer-events:none;height:52%;overflow:visible;}
+.animal{position:absolute;bottom:0;transition:transform .05s linear;}
+
+@keyframes breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.06)}}
+@keyframes frogBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes butterflyFloat{0%,100%{transform:translate(0,0)}25%{transform:translate(6px,-8px)}50%{transform:translate(-4px,-12px)}75%{transform:translate(-8px,-4px)}}
+@keyframes butterflyFlap{from{transform:scaleX(1)}to{transform:scaleX(0.5)}}
+
+/* wave arm animation — applied globally so it works after innerHTML injection */
+@keyframes foxWave{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-32deg)}70%{transform:rotate(22deg)}}
+.fox-wave-arm{animation:foxWave 0.85s ease-in-out infinite;}
+
+/* Eli home */
+.home-eli{position:absolute;bottom:26%;left:7%;z-index:30;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;}
+.home-eli .sp{background:#fff;border:2px solid var(--fox);border-radius:14px;padding:8px 12px;font-size:.82rem;font-weight:600;color:var(--green-dark);max-width:190px;text-align:center;line-height:1.4;position:relative;}
+.home-eli .sp::after{content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:#fff;}
+/* wave arm animation */
+@keyframes wave{0%,100%{transform:rotate(0deg)}25%{transform:rotate(-30deg)}75%{transform:rotate(20deg)}}
+.arm-wave{transform-origin:top center;animation:wave 1s ease-in-out infinite;}
+
+/* ══ CONTENT PAGES ══ */
+.content-page{padding-top:54px;min-height:100vh;}
+.page-hero{background:linear-gradient(135deg,var(--green-dark),var(--green-mid));color:var(--cream);padding:3rem 2rem 2.5rem;text-align:center;border-bottom:3px solid var(--gold);}
+.page-hero h1{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,5vw,3rem);color:var(--gold);}
+.page-hero p.sub{margin:.6rem auto 0;max-width:700px;font-size:.97rem;opacity:.85;line-height:1.6;}
+.page-body{max-width:960px;margin:0 auto;padding:2rem 1.5rem 4rem;}
+
+.sc{background:#fff;border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.07);padding:1.8rem 2rem;margin-bottom:1.6rem;border-left:5px solid var(--green-mid);}
+.sc h2{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--green-dark);margin-bottom:.85rem;padding-bottom:.45rem;border-bottom:1px solid #e0ddd6;}
+.sc ul{padding-left:1.2rem;line-height:1.75;font-size:.95rem;}
+.sc p{line-height:1.75;font-size:.95rem;margin-bottom:.5rem;}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;}
+@media(max-width:640px){.two-col{grid-template-columns:1fr;}}
+.ab{background:var(--green-dark);color:var(--cream);border-radius:6px;padding:1.4rem 1.6rem;margin-bottom:1.6rem;}
+.ab h3{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.1rem;margin-bottom:.6rem;}
+.ab ul{padding-left:1.2rem;font-size:.92rem;line-height:1.7;}
+.ab p{font-size:.92rem;line-height:1.7;}
+.rb{background:var(--rust);color:#fff;border-radius:6px;padding:1.2rem 1.4rem;margin-bottom:1.6rem;font-size:.92rem;line-height:1.7;}
+.rb strong{display:block;font-size:1rem;margin-bottom:.3rem;}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin-bottom:1rem;}
+th{background:var(--green-dark);color:var(--gold);padding:.7rem 1rem;text-align:left;font-weight:700;}
+td{padding:.65rem 1rem;border-bottom:1px solid #e0ddd6;line-height:1.55;vertical-align:top;}
+tr:nth-child(even) td{background:#f9f7f3;}
+tr:last-child td{border-bottom:none;}
+.pro::before{content:'✔ ';color:#2d7a3d;}.con::before{content:'✘ ';color:var(--rust);}
+.sl{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin-bottom:.6rem;}
+.ebar{display:flex;border-radius:4px;overflow:hidden;height:32px;margin:.8rem 0 .4rem;font-size:.82rem;font-weight:700;}
+.ebar .sm{display:flex;align-items:center;justify-content:center;color:#fff;}
+.ebar .sm.ma{background:var(--rust);width:70%;}.ebar .sm.us{background:var(--green-mid);width:30%;}
+
+/* Eli rows on content pages */
+.eli-row{display:flex;align-items:center;gap:14px;margin:1.2rem 0 1.6rem;padding:1rem 1.4rem;background:rgba(232,118,42,.08);border:2px solid rgba(232,118,42,.25);border-radius:12px;cursor:pointer;}
+.eli-row:hover{background:rgba(232,118,42,.13);}
+.eli-row.bot{background:rgba(45,90,61,.07);border-color:rgba(45,90,61,.25);}
+.eli-bubble{font-size:.9rem;font-weight:600;color:var(--green-dark);font-style:italic;line-height:1.45;}
+.eli-bubble span{display:block;font-size:.75rem;font-weight:400;font-style:normal;color:#666;margin-top:2px;}
+.eli-bubble .click-hint{font-size:.7rem;color:var(--fox);font-style:normal;margin-top:4px;}
+.fx{width:64px;height:64px;flex-shrink:0;}
+.fxs{width:48px;height:48px;flex-shrink:0;}
+.fxl{width:90px;height:90px;}
+
+/* Quiz section */
+.quiz-sec{display:flex;align-items:center;gap:16px;background:var(--green-dark);border-radius:10px;padding:1.4rem 1.8rem;margin-top:2.5rem;}
+.quiz-sec .qeli p{font-size:.82rem;font-weight:700;color:var(--gold);font-style:italic;margin-top:4px;text-align:center;}
+.quiz-sec .qcontent h3{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.15rem;margin-bottom:.8rem;}
+.qbtns{display:flex;gap:.6rem;flex-wrap:wrap;}
+.qbtn{background:transparent;border:2px solid var(--gold);color:var(--gold);font-family:'Source Sans 3',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;padding:.45rem .9rem;border-radius:4px;cursor:pointer;transition:background .2s,color .2s;}
+.qbtn:hover{background:var(--gold);color:var(--green-dark);}
+.qbtn.exam-btn{border-color:#e8a030;color:#e8a030;}
+.qbtn.exam-btn:hover{background:#e8a030;color:#fff;}
+
+/* ══ QUIZ PAGE ══ */
+#quizpage{padding-top:54px;}
+.qhdr{background:linear-gradient(135deg,var(--green-dark),var(--green-mid));color:var(--cream);padding:2.5rem 2rem 2rem;text-align:center;border-bottom:3px solid var(--gold);}
+.qhdr h1{font-family:'Playfair Display',serif;color:var(--gold);font-size:2rem;}
+.qhdr p{margin-top:.4rem;opacity:.8;font-size:.95rem;}
+.qbody{max-width:720px;margin:0 auto;padding:2.5rem 1.5rem 5rem;}
+.qprog{background:#e0ddd6;height:6px;border-radius:3px;margin-bottom:1.8rem;overflow:hidden;}
+.qprogf{height:100%;background:var(--green-mid);border-radius:3px;transition:width .3s;}
+.qcard{background:#fff;border-radius:8px;padding:1.6rem 1.8rem;margin-bottom:1.4rem;box-shadow:0 2px 12px rgba(0,0,0,.07);border-left:5px solid var(--green-mid);}
+.qcard.exam-card{border-left-color:#e8a030;}
+.qnum{font-size:.72rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--rust);margin-bottom:.4rem;}
+.qnum.exam-label{color:#b87a00;}
+.qtext{font-size:1rem;font-weight:600;color:var(--green-dark);margin-bottom:1rem;line-height:1.5;}
+.qmarks{font-size:.82rem;color:#888;font-weight:400;margin-bottom:.8rem;}
+.mopt{display:flex;align-items:center;gap:10px;padding:.55rem .9rem;margin-bottom:.5rem;border:2px solid #e0ddd6;border-radius:5px;cursor:pointer;transition:all .15s;font-size:.93rem;}
+.mopt:hover{border-color:var(--green-mid);background:#f0f5f1;}
+.mopt.correct{border-color:#2d7a3d;background:#e6f4ea;}
+.mopt.wrong{border-color:var(--rust);background:#fdf0ee;}
+.mopt.reveal{border-color:#2d7a3d;background:#e6f4ea;}
+.qta{width:100%;min-height:90px;border:2px solid #d0cdc6;border-radius:5px;padding:.7rem;font-family:'Source Sans 3',sans-serif;font-size:.93rem;resize:vertical;transition:border .2s;}
+.qta:focus{outline:none;border-color:var(--green-mid);}
+.binput{display:inline-block;min-width:120px;border:none;border-bottom:2px solid var(--green-mid);font-family:'Source Sans 3',sans-serif;font-size:.95rem;padding:2px 6px;background:transparent;text-align:center;}
+.binput:focus{outline:none;border-bottom-color:var(--rust);}
+.binput.cb{border-bottom-color:#2d7a3d;color:#2d7a3d;}
+.binput.wb{border-bottom-color:var(--rust);color:var(--rust);}
+.arev{margin-top:.8rem;padding:.7rem 1rem;border-radius:5px;background:#e6f4ea;border-left:4px solid #2d7a3d;font-size:.88rem;color:#1a3320;display:none;line-height:1.6;}
+.chkbtn,.backbtn,.subbtn{border:none;padding:.55rem 1.2rem;border-radius:4px;font-family:'Source Sans 3',sans-serif;font-weight:700;font-size:.85rem;cursor:pointer;margin-top:.7rem;margin-right:.5rem;transition:background .2s;}
+.chkbtn{background:var(--green-mid);color:#fff;}.chkbtn:hover{background:var(--green-dark);}
+.backbtn{background:#888;color:#fff;}.backbtn:hover{background:#555;}
+.subbtn{background:var(--gold);color:var(--green-dark);}
+.scorescreen{text-align:center;padding:3rem 2rem;display:none;}
+.scorebig{font-family:'Playfair Display',serif;font-size:5rem;color:var(--green-mid);}
+.scoremsg{font-size:1.1rem;margin-top:.5rem;color:#444;}
+
+/* Eli feedback toast */
+.eli-toast{position:fixed;bottom:24px;right:24px;background:#fff;border:2px solid var(--fox);border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:10px;font-size:.9rem;font-weight:700;color:var(--green-dark);box-shadow:0 4px 20px rgba(0,0,0,.15);z-index:999;opacity:0;transform:translateY(20px);transition:opacity .3s,transform .3s;pointer-events:none;max-width:280px;}
+.eli-toast.show{opacity:1;transform:translateY(0);}
+
+/* ── LOGO (top-left) ── */
+#siteLogo{position:fixed;top:0;left:0;z-index:300;height:54px;display:flex;align-items:center;padding:0 14px;gap:6px;cursor:pointer;text-decoration:none;}
+#siteLogo .logo-text{display:flex;flex-direction:column;line-height:1;}
+#siteLogo .logo-top{font-family:'Playfair Display',serif;font-size:.72rem;font-weight:700;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;}
+#siteLogo .logo-bottom{font-family:'Playfair Display',serif;font-size:1rem;font-weight:900;color:#fff;letter-spacing:.02em;}
+
+/* ── XP COUNTER (fixed top-right) ── */
+#xpCounter{position:fixed;top:10px;right:14px;z-index:300;background:var(--green-dark);border:2px solid var(--gold);border-radius:20px;padding:5px 14px 5px 10px;display:flex;align-items:center;gap:7px;font-size:.82rem;font-weight:700;color:var(--gold);box-shadow:0 2px 10px rgba(0,0,0,.25);cursor:pointer;transition:transform .15s;}
+#xpCounter:hover{transform:scale(1.06);}
+#xpCounter .xp-star{font-size:1rem;}
+#xpCounter .xp-num{font-family:'Playfair Display',serif;font-size:1rem;}
+/* XP pop animation */
+@keyframes xpPop{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
+.xp-pop{animation:xpPop .35s ease;}
+
+/* ── SHOP PAGE ── */
+#shoppage{padding-top:54px;min-height:100vh;}
+.shop-hero{background:linear-gradient(135deg,var(--green-dark),#1a4a2a);color:var(--cream);padding:3rem 2rem 2rem;text-align:center;border-bottom:3px solid var(--gold);}
+.shop-hero h1{font-family:'Playfair Display',serif;color:var(--gold);font-size:2.4rem;}
+.shop-hero p{margin-top:.5rem;opacity:.8;font-size:.95rem;}
+.shop-body{max-width:960px;margin:0 auto;padding:2rem 1.5rem 5rem;}
+.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:1.4rem;margin-top:1.5rem;}
+.skin-card{background:#fff;border-radius:12px;box-shadow:0 3px 16px rgba(0,0,0,.09);padding:1.4rem 1rem 1.2rem;text-align:center;border:3px solid transparent;transition:border .2s,transform .2s;position:relative;}
+.skin-card:hover{transform:translateY(-3px);}
+.skin-card.equipped{border-color:var(--green-mid);background:#f0f9f3;}
+.skin-card.equipped::after{content:'✓ Equipped';position:absolute;top:8px;right:8px;background:var(--green-mid);color:#fff;font-size:.65rem;font-weight:700;padding:2px 7px;border-radius:10px;letter-spacing:.05em;}
+.skin-card.locked{opacity:.7;}
+.skin-card h3{font-family:'Playfair Display',serif;font-size:1rem;color:var(--green-dark);margin:.7rem 0 .3rem;}
+.skin-card .skin-cost{font-size:.8rem;font-weight:700;color:var(--gold);}
+.skin-card .skin-cost.free{color:var(--green-mid);}
+.skin-btn{margin-top:.8rem;width:100%;padding:.45rem 0;border:none;border-radius:5px;font-family:'Source Sans 3',sans-serif;font-weight:700;font-size:.8rem;cursor:pointer;transition:background .2s;}
+.skin-btn.buy{background:var(--gold);color:var(--green-dark);}
+.skin-btn.buy:hover{background:#b8972a;}
+.skin-btn.equip{background:var(--green-mid);color:#fff;}
+.skin-btn.equip:hover{background:var(--green-dark);}
+.skin-btn.unequip{background:#888;color:#fff;}
+.skin-btn.cant-afford{background:#ccc;color:#888;cursor:not-allowed;}
+.skin-preview{width:80px;height:80px;margin:0 auto;}
+</style>
+</head>
+<body>
+
+<!-- ELI VOICE TOAST -->
+<div class="eli-toast" id="eliToast">
+  <svg width="36" height="36" viewBox="0 0 80 80" id="toastFox"></svg>
+  <span id="toastMsg"></span>
+</div>
+
+<!-- XP Counter -->
+<div id="xpCounter" onclick="return sp('shoppage',null)" title="Open Eli's Shop">
+  <span class="xp-star">⭐</span>
+  <span class="xp-num" id="xpDisplay">0 XP</span>
+</div>
+
+<!-- Logo -->
+<a id="siteLogo" href="#" onclick="return sp('home', document.querySelector('nav a'))">
+  <!-- Little fox hugging the text — inline SVG -->
+  <svg width="52" height="44" viewBox="0 0 52 44" xmlns="http://www.w3.org/2000/svg">
+    <!-- tail wrapping behind text side -->
+    <path d="M38,38 Q50,30 48,18 Q46,10 40,14" fill="none" stroke="#e8762a" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="41" cy="13" rx="5" ry="3.5" fill="#fff"/>
+    <!-- body -->
+    <ellipse cx="30" cy="30" rx="12" ry="11" fill="#e8762a"/>
+    <!-- belly -->
+    <ellipse cx="30" cy="32" rx="7" ry="7" fill="#f5e8d5"/>
+    <!-- left arm reaching forward (hugging) -->
+    <ellipse cx="18" cy="28" rx="4" ry="7" fill="#e8762a" transform="rotate(-30,18,28)"/>
+    <ellipse cx="14" cy="23" rx="3.5" ry="3.5" fill="#e8762a"/>
+    <!-- right arm reaching forward (hugging other side) -->
+    <ellipse cx="42" cy="28" rx="4" ry="7" fill="#e8762a" transform="rotate(30,42,28)"/>
+    <ellipse cx="46" cy="23" rx="3.5" ry="3.5" fill="#e8762a"/>
+    <!-- head -->
+    <ellipse cx="30" cy="16" rx="11" ry="10" fill="#e8762a"/>
+    <!-- ears -->
+    <polygon points="21,10 17,1 27,9" fill="#e8762a"/>
+    <polygon points="39,10 43,1 33,9" fill="#e8762a"/>
+    <polygon points="22,10 19,3 27,9" fill="#d4502a"/>
+    <polygon points="38,10 41,3 33,9" fill="#d4502a"/>
+    <!-- face -->
+    <ellipse cx="30" cy="19" rx="7" ry="6" fill="#f5e8d5"/>
+    <!-- eyes -->
+    <circle cx="26" cy="16" r="1.8" fill="#2d2d2d"/>
+    <circle cx="34" cy="16" r="1.8" fill="#2d2d2d"/>
+    <circle cx="26.6" cy="15.4" r=".6" fill="#fff"/>
+    <circle cx="34.6" cy="15.4" r=".6" fill="#fff"/>
+    <!-- tiny glasses -->
+    <rect x="22.5" y="13.5" width="7" height="4.5" rx="2" fill="none" stroke="#2d2d2d" stroke-width="1"/>
+    <rect x="30.5" y="13.5" width="7" height="4.5" rx="2" fill="none" stroke="#2d2d2d" stroke-width="1"/>
+    <line x1="29.5" y1="15.8" x2="30.5" y2="15.8" stroke="#2d2d2d" stroke-width=".8"/>
+    <line x1="22.5" y1="15.8" x2="20.5" y2="15" stroke="#2d2d2d" stroke-width=".8"/>
+    <line x1="37.5" y1="15.8" x2="39.5" y2="15" stroke="#2d2d2d" stroke-width=".8"/>
+    <!-- nose -->
+    <ellipse cx="30" cy="20" rx="1.8" ry="1.2" fill="#2d2d2d"/>
+    <!-- smile -->
+    <path d="M28,21.5 Q30,23.5 32,21.5" stroke="#2d2d2d" stroke-width=".8" fill="none"/>
+  </svg>
+  <div class="logo-text">
+    <span class="logo-top">Learn with</span>
+    <span class="logo-bottom">Eli</span>
+  </div>
+</a>
+
+<nav>
+  <a href="#" class="active" onclick="return sp('home',this)">Home</a>
+  <a href="#" onclick="return sp('env1',this)">Environmental Issues 1</a>
+  <a href="#" onclick="return sp('env2',this)">Environmental Issues 2</a>
+  <a href="#" onclick="return sp('legislation',this)">Legislation</a>
+  <a href="#" onclick="return sp('personaldata',this)">Personal Data</a>
+  <a href="#" onclick="return sp('threats1',this)">Threats 1</a>
+  <a href="#" onclick="return sp('threats2',this)">Threats 2</a>
+  <a href="#" onclick="return sp('threats3',this)">Threats 3</a>
+  <a href="#" onclick="return sp('protect1',this)">Protecting Systems 1</a>
+  <a href="#" onclick="return sp('protect2',this)">Protecting Systems 2</a>
+  <a href="#" onclick="return sp('ip1',this)">Intellectual Property 1</a>
+  <a href="#" onclick="return sp('ip2',this)">Intellectual Property 2</a>
+  <a href="#" onclick="return sp('ai',this)">Artificial Intelligence</a>
+  <a href="#" onclick="return sp('shoppage',this)">🦊 Eli's Shop</a>
+</nav>
+
+<!-- Fox SVG template (with glasses, same look) -->
+<template id="fox-tpl">
+<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+  <!-- body -->
+  <ellipse cx="40" cy="54" rx="18" ry="14" fill="#e8762a"/>
+  <!-- tail -->
+  <ellipse cx="62" cy="60" rx="10" ry="6" fill="#e8762a" transform="rotate(-20,62,60)"/>
+  <ellipse cx="66" cy="58" rx="5" ry="3" fill="#fff" transform="rotate(-20,66,58)"/>
+  <!-- head -->
+  <ellipse cx="40" cy="36" rx="14" ry="13" fill="#e8762a"/>
+  <!-- ears -->
+  <polygon points="28,28 24,14 34,24" fill="#e8762a"/>
+  <polygon points="52,28 56,14 46,24" fill="#e8762a"/>
+  <polygon points="29,27 26,17 34,24" fill="#d4502a"/>
+  <polygon points="51,27 54,17 46,24" fill="#d4502a"/>
+  <!-- face -->
+  <ellipse cx="40" cy="40" rx="9" ry="8" fill="#f5e8d5"/>
+  <!-- eyes -->
+  <circle cx="35" cy="34" r="2.2" fill="#2d2d2d"/>
+  <circle cx="45" cy="34" r="2.2" fill="#2d2d2d"/>
+  <circle cx="35.8" cy="33.2" r=".7" fill="#fff"/>
+  <circle cx="45.8" cy="33.2" r=".7" fill="#fff"/>
+  <!-- glasses -->
+  <rect x="30" y="31" width="9" height="6" rx="2.5" fill="none" stroke="#2d2d2d" stroke-width="1.2"/>
+  <rect x="41" y="31" width="9" height="6" rx="2.5" fill="none" stroke="#2d2d2d" stroke-width="1.2"/>
+  <line x1="39" y1="34" x2="41" y2="34" stroke="#2d2d2d" stroke-width="1"/>
+  <line x1="30" y1="34" x2="27" y2="33" stroke="#2d2d2d" stroke-width="1"/>
+  <line x1="50" y1="34" x2="53" y2="33" stroke="#2d2d2d" stroke-width="1"/>
+  <!-- nose -->
+  <ellipse cx="40" cy="39" rx="2" ry="1.4" fill="#2d2d2d"/>
+  <!-- mouth -->
+  <path d="M38,40.5 Q40,42.5 42,40.5" stroke="#2d2d2d" stroke-width=".8" fill="none"/>
+  <!-- paws -->
+  <ellipse cx="28" cy="65" rx="5" ry="3.5" fill="#e8762a"/>
+  <ellipse cx="52" cy="65" rx="5" ry="3.5" fill="#e8762a"/>
+  <!-- belly -->
+  <ellipse cx="40" cy="56" rx="10" ry="7" fill="#f5e8d5"/>
+  <!-- skin overlay slot -->
+  <g class="eli-skin-overlay"></g>
+</svg>
+</template>
+
+<!-- Waving fox — wider canvas so arm sits cleanly beside body -->
+<template id="fox-wave-tpl">
+<svg viewBox="0 0 110 90" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
+  <!-- tail (left side) -->
+  <ellipse cx="16" cy="68" rx="11" ry="7" fill="#e8762a" transform="rotate(20,16,68)"/>
+  <ellipse cx="12" cy="66" rx="5.5" ry="3.5" fill="#fff" transform="rotate(20,12,66)"/>
+  <!-- body -->
+  <ellipse cx="50" cy="62" rx="18" ry="15" fill="#e8762a"/>
+  <!-- belly -->
+  <ellipse cx="50" cy="64" rx="10" ry="8" fill="#f5e8d5"/>
+  <!-- left arm (resting, just peeking out left) -->
+  <ellipse cx="34" cy="70" rx="5" ry="4" fill="#e8762a"/>
+  <!-- RIGHT waving arm — positioned fully to the right of body, pivots at shoulder (68,56) -->
+  <g class="fox-wave-arm" style="transform-origin:68px 56px">
+    <!-- upper arm -->
+    <rect x="65" y="38" width="9" height="20" rx="4.5" fill="#e8762a"/>
+    <!-- paw at top -->
+    <circle cx="69" cy="34" r="6" fill="#e8762a"/>
+    <!-- paw toes -->
+    <circle cx="65" cy="30" r="2.5" fill="#e8762a"/>
+    <circle cx="69" cy="28" r="2.5" fill="#e8762a"/>
+    <circle cx="73" cy="30" r="2.5" fill="#e8762a"/>
+  </g>
+  <!-- head -->
+  <ellipse cx="50" cy="38" rx="16" ry="14" fill="#e8762a"/>
+  <!-- ears -->
+  <polygon points="37,30 32,14 44,26" fill="#e8762a"/>
+  <polygon points="63,30 68,14 56,26" fill="#e8762a"/>
+  <polygon points="38,29 34,16 44,26" fill="#d4502a"/>
+  <polygon points="62,29 66,16 56,26" fill="#d4502a"/>
+  <!-- face -->
+  <ellipse cx="50" cy="43" rx="10" ry="9" fill="#f5e8d5"/>
+  <!-- eyes -->
+  <circle cx="44" cy="37" r="2.3" fill="#2d2d2d"/>
+  <circle cx="56" cy="37" r="2.3" fill="#2d2d2d"/>
+  <circle cx="44.8" cy="36.2" r=".8" fill="#fff"/>
+  <circle cx="56.8" cy="36.2" r=".8" fill="#fff"/>
+  <!-- glasses -->
+  <rect x="39" y="34" width="9" height="6" rx="2.5" fill="none" stroke="#2d2d2d" stroke-width="1.3"/>
+  <rect x="50" y="34" width="9" height="6" rx="2.5" fill="none" stroke="#2d2d2d" stroke-width="1.3"/>
+  <line x1="48" y1="37" x2="50" y2="37" stroke="#2d2d2d" stroke-width="1.1"/>
+  <line x1="39" y1="37" x2="36" y2="36" stroke="#2d2d2d" stroke-width="1.1"/>
+  <line x1="59" y1="37" x2="62" y2="36" stroke="#2d2d2d" stroke-width="1.1"/>
+  <!-- nose -->
+  <ellipse cx="50" cy="43" rx="2.2" ry="1.5" fill="#2d2d2d"/>
+  <!-- smile -->
+  <path d="M47,45 Q50,48 53,45" stroke="#2d2d2d" stroke-width=".9" fill="none"/>
+  <!-- skin overlay slot (drawn on top) -->
+  <g class="eli-skin-overlay"></g>
+</svg>
+</template>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div id="home" class="page active">
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <div class="sun"></div>
+
+  <!-- Hot air balloon -->
+  <div class="balloon-wrap">
+    <div class="balloon-bob">
+      <svg width="80" height="110" viewBox="0 0 80 110" xmlns="http://www.w3.org/2000/svg">
+        <!-- ropes -->
+        <line x1="30" y1="70" x2="20" y2="90" stroke="#8B6914" stroke-width="1.5"/>
+        <line x1="50" y1="70" x2="60" y2="90" stroke="#8B6914" stroke-width="1.5"/>
+        <line x1="30" y1="70" x2="40" y2="90" stroke="#8B6914" stroke-width="1"/>
+        <line x1="50" y1="70" x2="40" y2="90" stroke="#8B6914" stroke-width="1"/>
+        <!-- basket -->
+        <rect x="22" y="88" width="36" height="18" rx="4" fill="#c9a84c" stroke="#8B6914" stroke-width="1.5"/>
+        <line x1="32" y1="88" x2="32" y2="106" stroke="#8B6914" stroke-width="1"/>
+        <line x1="48" y1="88" x2="48" y2="106" stroke="#8B6914" stroke-width="1"/>
+        <!-- balloon body -->
+        <ellipse cx="40" cy="38" rx="32" ry="38" fill="#e8762a"/>
+        <!-- stripes -->
+        <path d="M12,38 Q20,10 40,3 Q60,10 68,38 Q60,66 40,73 Q20,66 12,38Z" fill="#e8762a"/>
+        <path d="M20,15 Q40,5 60,15 Q55,42 40,52 Q25,42 20,15Z" fill="#c9a84c" opacity=".7"/>
+        <path d="M15,45 Q25,70 40,73 Q55,70 65,45 Q55,50 40,52 Q25,50 15,45Z" fill="#c9a84c" opacity=".6"/>
+        <ellipse cx="40" cy="38" rx="32" ry="38" fill="none" stroke="rgba(0,0,0,.1)" stroke-width="1"/>
+        <!-- highlight -->
+        <ellipse cx="28" cy="22" rx="8" ry="12" fill="rgba(255,255,255,.2)"/>
+        <!-- burner glow -->
+        <ellipse cx="40" cy="72" rx="6" ry="3" fill="#ff9a30" opacity=".8"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Hero text -->
+  <div class="hero-banner">
+    <div class="hero-slogan">Small Devices,<br>Big Impact</div>
+    <div class="hero-sub">How technology affects the world</div>
+    <div class="hero-joke">"Best website ever." — my mum</div>
+  </div>
+
+  <!-- Eli waving on home -->
+  <div class="home-eli" id="homeEli" onclick="eliSpeak('Hi! I\'m Eli!')">
+    <div class="sp">Hi! I'm Eli 🦊<br>Learn about how tech affects the planet!<br><small style="font-size:.68rem;color:#888;font-style:normal">(click me!)</small></div>
+    <div id="homeEliFox" class="fxl"></div>
+  </div>
+
+  <!-- Forest -->
+  <div class="forest">
+    <div class="tg" style="left:0%">
+      <div class="tr"><div class="tc" style="border-left-width:30px;border-right-width:30px;border-bottom-width:78px;border-bottom-color:#1a3320"></div><div class="tc2" style="border-left-width:22px;border-right-width:22px;border-bottom-width:55px;border-bottom-color:#2d5a3d"></div><div class="tk" style="width:11px;height:22px"></div></div>
+      <div class="tr"><div class="tc" style="border-left-width:22px;border-right-width:22px;border-bottom-width:56px;border-bottom-color:#2d5a3d"></div><div class="tk" style="width:8px;height:16px"></div></div>
+      <div class="tr"><div class="tc" style="border-left-width:36px;border-right-width:36px;border-bottom-width:92px;border-bottom-color:#1a3320"></div><div class="tc2" style="border-left-width:26px;border-right-width:26px;border-bottom-width:65px;border-bottom-color:#2d5a3d"></div><div class="tk" style="width:13px;height:28px"></div></div>
+    </div>
+    <div class="tg" style="left:17%">
+      <div class="tr"><div class="tc" style="border-left-width:25px;border-right-width:25px;border-bottom-width:64px;border-bottom-color:#2d5a3d"></div><div class="tk" style="width:9px;height:18px"></div></div>
+      <div class="tr"><div class="tc" style="border-left-width:32px;border-right-width:32px;border-bottom-width:82px;border-bottom-color:#1a3320"></div><div class="tc2" style="border-left-width:23px;border-right-width:23px;border-bottom-width:57px;border-bottom-color:#2d5a3d"></div><div class="tk" style="width:11px;height:22px"></div></div>
+    </div>
+    <div class="tg" style="left:34%">
+      <div class="tr"><div class="tc" style="border-left-width:19px;border-right-width:19px;border-bottom-width:48px;border-bottom-color:#2d5a3d"></div><div class="tk" style="width:7px;height:14px"></div></div>
+      <div class="tr"><div class="tc" style="border-left-width:28px;border-right-width:28px;border-bottom-width:70px;border-bottom-color:#1a3320"></div><div class="tc2" style="border-left-width:20px;border-right-width:20px;border-bottom-width:50px;border-bottom-color:#2d5a3d"></div><div class="tk" style="width:10px;height:20px"></div></div>
+    </div>
+    <div class="tg" style="left:57%">
+      <div class="tr"><div class="tc" style="border-left-width:34px;border-right-width:34px;border-bottom-width:88px;border-bottom-color:#1a3320"></div><div class="tc2" style="border-left-width:24px;border-right-width:24px;border-bottom-width:60px;border-bottom-color:#2d5a3d"></div><div class="tk" style="width:12px;height:26px"></div></div>
+      <div class="tr"><div class="tc" style="border-left-width:21px;border-right-width:21px;border-bottom-width:53px;border-bottom-color:#2d5a3d"></div><div class="tk" style="width:8px;height:16px"></div></div>
+    </div>
+    <div class="tg" style="right:0%">
+      <div class="tr"><div class="tc" style="border-left-width:20px;border-right-width:20px;border-bottom-width:52px;border-bottom-color:#2d5a3d"></div><div class="tk" style="width:8px;height:15px"></div></div>
+      <div class="tr"><div class="tc" style="border-left-width:38px;border-right-width:38px;border-bottom-width:96px;border-bottom-color:#1a3320"></div><div class="tc2" style="border-left-width:27px;border-right-width:27px;border-bottom-width:68px;border-bottom-color:#2d5a3d"></div><div class="tk" style="width:14px;height:30px"></div></div>
+      <div class="tr"><div class="tc" style="border-left-width:25px;border-right-width:25px;border-bottom-width:64px;border-bottom-color:#1a3320"></div><div class="tk" style="width:9px;height:18px"></div></div>
+    </div>
+  </div>
+
+  <!-- JS-driven animals -->
+  <div class="animal-layer" id="animalLayer">
+    <!-- Deer (moving) -->
+    <div class="animal" id="deer" style="bottom:25%">
+      <svg id="deerSvg" width="52" height="52" viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+        <line x1="22" y1="8" x2="18" y2="2" stroke="#8B5E3C" stroke-width="2"/>
+        <line x1="18" y1="2" x2="14" y2="4" stroke="#8B5E3C" stroke-width="1.5"/>
+        <line x1="18" y1="2" x2="16" y2="6" stroke="#8B5E3C" stroke-width="1.5"/>
+        <line x1="28" y1="8" x2="32" y2="2" stroke="#8B5E3C" stroke-width="2"/>
+        <line x1="32" y1="2" x2="36" y2="4" stroke="#8B5E3C" stroke-width="1.5"/>
+        <line x1="32" y1="2" x2="34" y2="6" stroke="#8B5E3C" stroke-width="1.5"/>
+        <ellipse cx="25" cy="12" rx="7" ry="6" fill="#c4884a"/>
+        <ellipse cx="25" cy="28" rx="12" ry="9" fill="#c4884a"/>
+        <g id="deerLegs">
+          <rect x="17" y="35" width="4" height="11" rx="2" fill="#a06830"/>
+          <rect x="23" y="35" width="4" height="11" rx="2" fill="#a06830"/>
+          <rect x="29" y="35" width="4" height="11" rx="2" fill="#a06830"/>
+        </g>
+        <ellipse cx="37" cy="26" rx="4" ry="3" fill="#e8c89a"/>
+        <circle cx="22" cy="11" r="1.5" fill="#2d2d2d"/>
+        <circle cx="22.5" cy="10.5" r=".5" fill="#fff"/>
+        <ellipse cx="19" cy="14" rx="2" ry="1.2" fill="#8B5E3C"/>
+      </svg>
+    </div>
+    <!-- Rabbit (moving) -->
+    <div class="animal" id="rabbit" style="bottom:24%">
+      <svg id="rabbitSvg" width="36" height="36" viewBox="0 0 36 36" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="12" cy="8" rx="3" ry="7" fill="#d4c0c0"/>
+        <ellipse cx="12" cy="8" rx="1.5" ry="5.5" fill="#e8a0a0"/>
+        <ellipse cx="20" cy="7" rx="3" ry="8" fill="#d4c0c0"/>
+        <ellipse cx="20" cy="7" rx="1.5" ry="6" fill="#e8a0a0"/>
+        <ellipse cx="16" cy="24" rx="10" ry="8" fill="#ddd"/>
+        <ellipse cx="16" cy="15" rx="8" ry="7" fill="#ddd"/>
+        <circle cx="13" cy="14" r="1.5" fill="#e87a9a"/>
+        <ellipse cx="15" cy="17" rx="1.5" ry="1" fill="#e8a0a0"/>
+        <g id="rabbitLegs">
+          <ellipse cx="10" cy="31" rx="4" ry="2.5" fill="#ccc"/>
+          <ellipse cx="22" cy="31" rx="4" ry="2.5" fill="#ccc"/>
+        </g>
+        <circle cx="26" cy="26" r="3" fill="#fff"/>
+      </svg>
+    </div>
+    <!-- Bird (moving) -->
+    <div class="animal" id="bird" style="bottom:55%">
+      <svg width="28" height="16" viewBox="0 0 28 16" xmlns="http://www.w3.org/2000/svg">
+        <path id="birdWings" d="M14,8 Q8,2 2,6 Q8,8 14,8 Q20,2 26,6 Q20,8 14,8Z" fill="#555" opacity=".7"/>
+        <circle cx="14" cy="8" r="2.5" fill="#444"/>
+        <circle cx="13" cy="7" r=".6" fill="#fff"/>
+      </svg>
+    </div>
+    <!-- Hedgehog (moving) -->
+    <div class="animal" id="hedgehog" style="bottom:24%">
+      <svg id="hedgehogSvg" width="40" height="30" viewBox="0 0 40 30" xmlns="http://www.w3.org/2000/svg">
+        <!-- spines -->
+        <ellipse cx="22" cy="10" rx="12" ry="10" fill="#8B6914"/>
+        <line x1="20" y1="6" x2="18" y2="0" stroke="#6b4f10" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="24" y1="4" x2="24" y2="-2" stroke="#6b4f10" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="28" y1="6" x2="30" y2="0" stroke="#6b4f10" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="30" y1="10" x2="34" y2="6" stroke="#6b4f10" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="31" y1="14" x2="36" y2="12" stroke="#6b4f10" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="16" y1="5" x2="13" y2="1" stroke="#6b4f10" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- face -->
+        <ellipse cx="12" cy="16" rx="10" ry="9" fill="#d4a870"/>
+        <!-- nose -->
+        <ellipse cx="6" cy="16" rx="3" ry="2.5" fill="#c47850"/>
+        <ellipse cx="5" cy="16" rx="2" ry="1.5" fill="#2d2d2d"/>
+        <!-- eye -->
+        <circle cx="9" cy="13" r="2" fill="#2d2d2d"/>
+        <circle cx="9.6" cy="12.4" r=".6" fill="#fff"/>
+        <!-- legs -->
+        <g id="hedgehogLegs">
+          <ellipse cx="10" cy="24" rx="4" ry="2.5" fill="#c47850"/>
+          <ellipse cx="20" cy="25" rx="4" ry="2.5" fill="#c47850"/>
+          <ellipse cx="30" cy="24" rx="3.5" ry="2" fill="#8B6914"/>
+        </g>
+      </svg>
+    </div>
+    <!-- Squirrel (moving) -->
+    <div class="animal" id="squirrel" style="bottom:25%">
+      <svg id="squirrelSvg" width="36" height="48" viewBox="0 0 36 48" xmlns="http://www.w3.org/2000/svg">
+        <!-- big fluffy tail -->
+        <ellipse cx="28" cy="28" rx="10" ry="16" fill="#c47830" transform="rotate(20,28,28)"/>
+        <ellipse cx="28" cy="28" rx="6" ry="11" fill="#e8a850" transform="rotate(20,28,28)"/>
+        <!-- body -->
+        <ellipse cx="16" cy="32" rx="10" ry="12" fill="#c47830"/>
+        <!-- belly -->
+        <ellipse cx="16" cy="34" rx="6" ry="8" fill="#e8c89a"/>
+        <!-- head -->
+        <ellipse cx="16" cy="18" rx="10" ry="9" fill="#c47830"/>
+        <!-- ears -->
+        <ellipse cx="9" cy="11" rx="3.5" ry="5" fill="#c47830"/>
+        <ellipse cx="9" cy="11" rx="2" ry="3" fill="#e8a0a0"/>
+        <ellipse cx="23" cy="11" rx="3.5" ry="5" fill="#c47830"/>
+        <ellipse cx="23" cy="11" rx="2" ry="3" fill="#e8a0a0"/>
+        <!-- face -->
+        <ellipse cx="16" cy="21" rx="6" ry="5" fill="#e8c89a"/>
+        <!-- eyes -->
+        <circle cx="12" cy="18" r="2" fill="#2d2d2d"/>
+        <circle cx="12.6" cy="17.4" r=".6" fill="#fff"/>
+        <!-- nose -->
+        <ellipse cx="16" cy="22" rx="1.5" ry="1" fill="#2d2d2d"/>
+        <!-- legs -->
+        <g id="squirrelLegs">
+          <ellipse cx="10" cy="43" rx="4" ry="2.5" fill="#c47830"/>
+          <ellipse cx="22" cy="43" rx="4" ry="2.5" fill="#c47830"/>
+        </g>
+        <!-- acorn held in paws -->
+        <ellipse cx="16" cy="30" rx="3" ry="3.5" fill="#c8a030"/>
+        <rect x="14.5" y="25" width="3" height="4" rx="1" fill="#8B5E14"/>
+      </svg>
+    </div>
+
+    <!-- ── STATIC ANIMALS ── -->
+    <!-- Sleeping fox — curled up under a tree, gently breathing -->
+    <div style="position:absolute;bottom:26%;left:22%;pointer-events:none;animation:breathe 3s ease-in-out infinite;">
+      <svg width="48" height="30" viewBox="0 0 48 30" xmlns="http://www.w3.org/2000/svg">
+        <!-- curled body -->
+        <ellipse cx="24" cy="20" rx="20" ry="10" fill="#e8762a"/>
+        <!-- tail curled over -->
+        <path d="M4,18 Q0,8 12,10 Q20,12 16,20" fill="#e8762a" stroke="none"/>
+        <path d="M4,18 Q1,10 11,12 Q17,14 14,20" fill="#fff" stroke="none"/>
+        <!-- head resting -->
+        <ellipse cx="36" cy="15" rx="10" ry="8" fill="#e8762a"/>
+        <!-- ear -->
+        <polygon points="32,10 29,3 37,9" fill="#e8762a"/>
+        <polygon points="33,10 30,5 37,9" fill="#d4502a"/>
+        <!-- closed sleepy eye -->
+        <path d="M33,14 Q36,16 39,14" stroke="#2d2d2d" stroke-width="1.2" fill="none"/>
+        <!-- zzz -->
+        <text x="40" y="6" font-size="7" fill="#2d5a3d" font-family="sans-serif" font-weight="bold" opacity=".7">z</text>
+        <text x="44" y="2" font-size="5" fill="#2d5a3d" font-family="sans-serif" font-weight="bold" opacity=".5">z</text>
+        <!-- glasses on sleeping fox -->
+        <rect x="31" y="14" width="7" height="4" rx="2" fill="none" stroke="#2d2d2d" stroke-width=".8" opacity=".4"/>
+      </svg>
+    </div>
+    <!-- Owl in tree — blinking, sits still -->
+    <div style="position:absolute;bottom:46%;right:18%;pointer-events:none;">
+      <svg width="32" height="44" viewBox="0 0 32 44" xmlns="http://www.w3.org/2000/svg">
+        <!-- branch stub -->
+        <rect x="0" y="34" width="32" height="6" rx="3" fill="#5c3d1a"/>
+        <!-- body -->
+        <ellipse cx="16" cy="24" rx="12" ry="14" fill="#8B6914"/>
+        <!-- wing patterns -->
+        <ellipse cx="8" cy="26" rx="5" ry="8" fill="#6b4f10"/>
+        <ellipse cx="24" cy="26" rx="5" ry="8" fill="#6b4f10"/>
+        <!-- belly -->
+        <ellipse cx="16" cy="28" rx="7" ry="9" fill="#d4b870"/>
+        <!-- chest stripes -->
+        <path d="M12,22 Q16,24 20,22" stroke="#8B6914" stroke-width="1" fill="none"/>
+        <path d="M11,26 Q16,28 21,26" stroke="#8B6914" stroke-width="1" fill="none"/>
+        <!-- head -->
+        <ellipse cx="16" cy="12" rx="11" ry="10" fill="#8B6914"/>
+        <!-- ear tufts -->
+        <polygon points="8,6 6,0 11,6" fill="#8B6914"/>
+        <polygon points="24,6 26,0 21,6" fill="#8B6914"/>
+        <!-- face disc -->
+        <ellipse cx="16" cy="14" rx="8" ry="7" fill="#d4b870"/>
+        <!-- eyes (with blink animation) -->
+        <circle cx="12" cy="13" r="3.5" fill="#fff"/>
+        <circle cx="20" cy="13" r="3.5" fill="#fff"/>
+        <circle cx="12" cy="13" r="2.5" fill="#f5a030"/>
+        <circle cx="20" cy="13" r="2.5" fill="#f5a030"/>
+        <circle cx="12" cy="13" r="1.5" fill="#1a1a1a"/>
+        <circle cx="20" cy="13" r="1.5" fill="#1a1a1a"/>
+        <circle cx="12.5" cy="12.5" r=".5" fill="#fff"/>
+        <circle cx="20.5" cy="12.5" r=".5" fill="#fff"/>
+        <!-- beak -->
+        <polygon points="14,17 18,17 16,20" fill="#c8a030"/>
+        <!-- claws on branch -->
+        <line x1="10" y1="34" x2="8" y2="38" stroke="#5c3d1a" stroke-width="1.5"/>
+        <line x1="13" y1="34" x2="12" y2="39" stroke="#5c3d1a" stroke-width="1.5"/>
+        <line x1="16" y1="34" x2="16" y2="39" stroke="#5c3d1a" stroke-width="1.5"/>
+        <line x1="19" y1="34" x2="20" y2="39" stroke="#5c3d1a" stroke-width="1.5"/>
+        <line x1="22" y1="34" x2="24" y2="38" stroke="#5c3d1a" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <!-- Frog — sitting by a pond puddle, bobbing gently -->
+    <div style="position:absolute;bottom:25%;left:68%;pointer-events:none;animation:frogBob 2.2s ease-in-out infinite;">
+      <svg width="38" height="32" viewBox="0 0 38 32" xmlns="http://www.w3.org/2000/svg">
+        <!-- pond puddle -->
+        <ellipse cx="19" cy="30" rx="18" ry="4" fill="#4a8c9a" opacity=".4"/>
+        <!-- back legs -->
+        <ellipse cx="6" cy="24" rx="7" ry="4" fill="#3a8a3a" transform="rotate(-20,6,24)"/>
+        <ellipse cx="32" cy="24" rx="7" ry="4" fill="#3a8a3a" transform="rotate(20,32,24)"/>
+        <!-- body -->
+        <ellipse cx="19" cy="20" rx="13" ry="11" fill="#4aaa4a"/>
+        <!-- belly -->
+        <ellipse cx="19" cy="22" rx="8" ry="7" fill="#c8e8a0"/>
+        <!-- head -->
+        <ellipse cx="19" cy="10" rx="13" ry="10" fill="#4aaa4a"/>
+        <!-- eyes on top of head -->
+        <circle cx="10" cy="6" r="4.5" fill="#4aaa4a"/>
+        <circle cx="28" cy="6" r="4.5" fill="#4aaa4a"/>
+        <circle cx="10" cy="6" r="3" fill="#fff"/>
+        <circle cx="28" cy="6" r="3" fill="#fff"/>
+        <circle cx="10" cy="6" r="2" fill="#1a1a1a"/>
+        <circle cx="28" cy="6" r="2" fill="#1a1a1a"/>
+        <circle cx="10.6" cy="5.4" r=".7" fill="#fff"/>
+        <circle cx="28.6" cy="5.4" r=".7" fill="#fff"/>
+        <!-- smile -->
+        <path d="M13,15 Q19,19 25,15" stroke="#2d6a2d" stroke-width="1.2" fill="none"/>
+        <!-- front legs -->
+        <ellipse cx="7" cy="20" rx="4" ry="3" fill="#3a8a3a"/>
+        <ellipse cx="31" cy="20" rx="4" ry="3" fill="#3a8a3a"/>
+      </svg>
+    </div>
+    <!-- Butterfly — fluttering in place with CSS -->
+    <div style="position:absolute;bottom:52%;left:45%;pointer-events:none;animation:butterflyFloat 4s ease-in-out infinite;">
+      <svg width="36" height="28" viewBox="0 0 36 28" xmlns="http://www.w3.org/2000/svg" style="animation:butterflyFlap 0.3s ease-in-out infinite alternate;">
+        <!-- wings -->
+        <ellipse cx="10" cy="12" rx="10" ry="8" fill="#e87030" opacity=".85" transform="rotate(-15,10,12)"/>
+        <ellipse cx="26" cy="12" rx="10" ry="8" fill="#e87030" opacity=".85" transform="rotate(15,26,12)"/>
+        <ellipse cx="8" cy="18" rx="7" ry="5" fill="#f5a030" opacity=".75" transform="rotate(15,8,18)"/>
+        <ellipse cx="28" cy="18" rx="7" ry="5" fill="#f5a030" opacity=".75" transform="rotate(-15,28,18)"/>
+        <!-- wing spots -->
+        <circle cx="10" cy="11" r="2.5" fill="#1a1a1a" opacity=".3"/>
+        <circle cx="26" cy="11" r="2.5" fill="#1a1a1a" opacity=".3"/>
+        <!-- body -->
+        <ellipse cx="18" cy="14" rx="2" ry="8" fill="#2d2d2d"/>
+        <!-- antennae -->
+        <line x1="16" y1="7" x2="12" y2="2" stroke="#2d2d2d" stroke-width="1"/>
+        <circle cx="12" cy="2" r="1.2" fill="#2d2d2d"/>
+        <line x1="20" y1="7" x2="24" y2="2" stroke="#2d2d2d" stroke-width="1"/>
+        <circle cx="24" cy="2" r="1.2" fill="#2d2d2d"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ENV 1 ══════════ -->
+<div id="env1" class="page content-page">
+  <div class="page-hero"><h1>Environmental Issues 1</h1><p class="sub">The manufacture, use and disposal of digital devices has a significant impact on the environment.</p></div>
+  <div class="page-body">
+    <div class="eli-row" onclick="eliSpeak('Hmm, I am a bit fuzzy on this topic! Let us figure it out together!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"Hmm, I'm a bit fuzzy on this topic… let's figure it out together!" 🦊<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="two-col">
+      <div class="sc"><h2>Manufacture</h2><ul><li>Large quantities of <strong>raw materials</strong> used — many non-renewable (copper, palladium); some toxic (arsenic)</li><li>Mining scars landscapes and damages wildlife habitats</li><li>Energy largely from <strong>non-renewable fossil fuels</strong> → global warming</li><li>Polluted waste water produced as a by-product</li></ul></div>
+      <div class="sc"><h2>Energy Consumption</h2><p>Vast energy consumed in:</p><ul><li>Production &amp; functioning of equipment</li><li>Online data storage in data centres</li><li>Recycling of equipment</li></ul><p style="margin-top:.6rem;font-size:.9rem">💡 Smarter tech helps — e.g. light sensors, route planners</p></div>
+    </div>
+    <div class="ab"><h3>Energy Use &amp; Digital Devices</h3><div class="ebar"><div class="sm ma">Manufacture &amp; Disposal — 70%</div><div class="sm us">Use — 30%</div></div><p style="font-size:.8rem;opacity:.75;margin-top:.3rem">Manufacture &amp; disposal: mining, manufacturing, packaging, transport, recycling. Use: powering devices, telecoms networks, storing data.</p></div>
+    <div class="two-col">
+      <div class="sc"><h2>Disposal &amp; E-Waste</h2><ul><li>~<strong>50 million tons</strong> e-waste per year; only ~20% recycled.</li><li>Illegally dumped in landfill — lead, mercury, cobalt contaminate land and water.</li><li>Severe health risks near e-waste dumps.</li><li>Many components cannot be recycled.</li><li>Millions of tonnes dumped in developing countries annually.</li></ul></div>
+      <div class="sc" style="border-left-color:var(--green-light)"><h2>Responsible Recycling</h2><p>Can:</p><ul><li>Reduce chemical leakage / fires in landfills</li><li>Enable recovery of valuable metals</li><li>Reduce the need for mining</li><li>Enable recycling of plastic cases</li><li>Reduce harmful toxins released into the air</li></ul></div>
+    </div>
+    <div class="rb"><strong>WEEE Regulations</strong>The Waste Electrical and Electronic Equipment (WEEE) regulations set targets for collection, recycling and recovery of computing technology. Manufacturers must operate a recycling programme to recover recyclable materials and dispose of dangerous substances safely.</div>
+    <div class="eli-row bot" onclick="eliSpeak('I am ready for my exam now! Environmental Issues 1, nailed it!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"I'm ready for my exam now! Environmental Issues 1 — nailed it!" 🎉<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="quiz-sec">
+      <div class="qeli"><div class="fxs eli-fox"></div><p>Want a quiz? 🦊</p></div>
+      <div class="qcontent"><h3>Test Yourself — Environmental Issues 1</h3>
+        <div class="qbtns">
+          <button class="qbtn" onclick="startQuiz('env1','mcq')">Multiple Choice</button>
+          <button class="qbtn" onclick="startQuiz('env1','writing')">Writing Questions</button>
+          <button class="qbtn" onclick="startQuiz('env1','fill')">Fill in the Blanks</button>
+          <button class="qbtn" onclick="startQuiz('env1','mix')">Mix of Everything</button>
+          <button class="qbtn exam-btn" onclick="startQuiz('env1','exam')">📋 Exam Style</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ENV 2 ══════════ -->
+<div id="env2" class="page content-page">
+  <div class="page-hero"><h1>Environmental Issues 2</h1><p class="sub">If digital devices are manufactured and used responsibly, their damaging effect on the environment is reduced. Digital technology can also help create a more sustainable world.</p></div>
+  <div class="page-body">
+    <div class="eli-row" onclick="eliSpeak('Hmm, responsible tech use? I am a bit fuzzy! Let us dive in together!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"Hmm, responsible tech use? I'm a bit fuzzy — let's dive in!" 🦊<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="two-col">
+      <div class="sc"><h2>Short Replacement Cycle</h2><p style="font-size:.9rem;margin-bottom:.6rem">Average users replace phones every <strong>3 years</strong>. Manufacturers make keeping older devices hard by:</p><ul><li class="con">Embedded batteries — hard to replace</li><li class="con">Glued &amp; soldered components</li><li class="con">Inflated spare-part prices</li><li class="con">Limited software update periods</li></ul></div>
+      <div class="sc"><h2>Consequences &amp; Responsibility</h2><ul><li class="con">Adds to e-waste — redundant devices thrown away</li><li class="con">More manufacturing, with all associated costs</li></ul><div style="margin-top:1rem" class="sl">Responsible Ownership</div><ul><li class="pro">Keep devices longer</li><li class="pro">Buy pre-owned</li><li class="pro">Donate unwanted devices to charity</li><li class="pro">Use energy-efficiency measures</li><li class="pro">Reduce internet usage</li></ul></div>
+    </div>
+    <div class="sc"><h2>Ways to Reduce Energy Consumption</h2><div class="two-col" style="gap:1rem"><ul><li>Adjust energy settings (screen brightness, sleep mode)</li><li>Switch off Bluetooth, Wi-Fi and GPS when not in use</li><li>Close dormant background applications</li></ul><ul><li>Disconnect peripherals when not in use</li><li>Choose high energy-efficiency rated devices</li><li>Locate data centres near renewable energy sources</li></ul></div></div>
+    <div class="ab"><h3>Positive Impact of Digital Technology</h3><ul><li>Intelligent traffic control systems keep traffic moving and reduce fuel consumption</li><li>'Smart lighting' switches off lights when not needed</li><li>Environmental monitoring ensures regulations are followed and prevents poaching</li><li>Working from home reduces greenhouse gas emissions (less traffic on the road)</li></ul></div>
+    <div class="eli-row bot" onclick="eliSpeak('I am ready for my exam now! Responsible tech, sorted!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"I'm ready for my exam now! Responsible tech — sorted!" 🎉<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="quiz-sec">
+      <div class="qeli"><div class="fxs eli-fox"></div><p>Want a quiz? 🦊</p></div>
+      <div class="qcontent"><h3>Test Yourself — Environmental Issues 2</h3>
+        <div class="qbtns">
+          <button class="qbtn" onclick="startQuiz('env2','mcq')">Multiple Choice</button>
+          <button class="qbtn" onclick="startQuiz('env2','writing')">Writing Questions</button>
+          <button class="qbtn" onclick="startQuiz('env2','fill')">Fill in the Blanks</button>
+          <button class="qbtn" onclick="startQuiz('env2','mix')">Mix of Everything</button>
+          <button class="qbtn exam-btn" onclick="startQuiz('env2','exam')">📋 Exam Style</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ LEGISLATION ══════════ -->
+<div id="legislation" class="page content-page">
+  <div class="page-hero"><h1>Legislation</h1><p class="sub">Legislation regulates the collection and use of personal data and protects against misuse.</p></div>
+  <div class="page-body">
+    <div class="eli-row" onclick="eliSpeak('Hmm, laws and data protection! I am a bit fuzzy. Let us learn it!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"Hmm, laws and data protection… I'm a bit fuzzy. Let's learn it!" 🦊<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="sc"><h2>Data Protection Act 2018 (DPA)</h2><p style="margin-bottom:1rem">Many organisations — government, NHS, social networks, online retailers — store personal details. The DPA defines principles organisations <strong>must</strong> adhere to.</p>
+      <table><tr><th>Principle</th><th>Organisations must…</th></tr>
+        <tr><td><strong>Lawfulness, Fairness &amp; Transparency</strong></td><td>Have a legitimate reason for processing data; tell individuals and get consent.</td></tr>
+        <tr><td><strong>Purpose Limitation</strong></td><td>Only use data for the specific purpose for which it was collected.</td></tr>
+        <tr><td><strong>Data Minimisation</strong></td><td>Only collect as much data as necessary for the specified purpose.</td></tr>
+        <tr><td><strong>Accuracy</strong></td><td>Ensure data is accurate and current; correct errors promptly.</td></tr>
+        <tr><td><strong>Storage Limitation</strong></td><td>Not keep data for longer than necessary.</td></tr>
+        <tr><td><strong>Security</strong></td><td>Keep data secure and protect it against loss or damage.</td></tr>
+        <tr><td><strong>Accountability</strong></td><td>Demonstrate that data protection measures are adequate.</td></tr>
+      </table>
+    </div>
+    <div class="ab"><h3>Rights of Data Subjects</h3><p style="margin-bottom:.6rem">Anyone whose data is stored is a <strong>data subject</strong>. The DPA gives them the right to:</p><div class="two-col" style="gap:.5rem"><ul><li>Be informed about collection and use</li><li>Access their data</li><li>Have inaccurate data corrected</li><li>Have data erased</li><li>Object to how data is processed</li></ul><ul><li>Withdraw consent at any time</li><li>Restrict the way data is processed</li><li>Obtain and reuse data for own purposes</li><li>Complain to the Information Commissioner</li></ul></div></div>
+    <div class="two-col">
+      <div class="sc"><h2>Computer Misuse Act 1990</h2><p>Used to prosecute cybercriminals in the UK. Three offences:</p><ol style="padding-left:1.2rem;margin-top:.6rem;line-height:1.8;font-size:.95rem"><li><strong>Unauthorised access</strong> to computer material.</li><li><strong>Unauthorised access with intent</strong> to commit further offences.</li><li><strong>Unauthorised access with intent to impair</strong> or destroy data.</li></ol><p style="margin-top:.7rem;font-size:.88rem;opacity:.7">Updated several times since 1990.</p></div>
+      <div class="sc" style="border-left-color:var(--gold)"><h2>Cookies &amp; Privacy Regulations</h2><p>A cookie is a small text file downloaded onto a user's computer when they visit a website, enabling it to recognise the device and store preferences.</p><p style="margin-top:.6rem">The <strong>Privacy and Electronic Communications Regulations 2003</strong> govern cookie use:</p><ul style="margin-top:.4rem"><li>Websites must display a consent notice.</li><li>Users can opt out of data collection.</li></ul></div>
+    </div>
+    <div class="eli-row bot" onclick="eliSpeak('I am ready for my exam now! Data Protection Act, Computer Misuse Act, cookies, bring it on!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"I'm ready for my exam now! DPA, Computer Misuse Act, cookies — bring it on!" 🎉<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="quiz-sec">
+      <div class="qeli"><div class="fxs eli-fox"></div><p>Want a quiz? 🦊</p></div>
+      <div class="qcontent"><h3>Test Yourself — Legislation</h3>
+        <div class="qbtns">
+          <button class="qbtn" onclick="startQuiz('legislation','mcq')">Multiple Choice</button>
+          <button class="qbtn" onclick="startQuiz('legislation','writing')">Writing Questions</button>
+          <button class="qbtn" onclick="startQuiz('legislation','fill')">Fill in the Blanks</button>
+          <button class="qbtn" onclick="startQuiz('legislation','mix')">Mix of Everything</button>
+          <button class="qbtn exam-btn" onclick="startQuiz('legislation','exam')">📋 Exam Style</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PERSONAL DATA ══════════ -->
+<div id="personaldata" class="page content-page">
+  <div class="page-hero"><h1>Personal Data</h1><p class="sub">Personal data is information that relates to a known individual or one whose identity can be deduced — name, passport number, fingerprints, ethnicity, medical records, shopping history and political opinions.</p></div>
+  <div class="page-body">
+    <div class="eli-row" onclick="eliSpeak('Hmm, personal data and digital footprints! I am a bit fuzzy. Let us learn it together!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"Hmm, personal data and digital footprints — I'm a bit fuzzy. Let's learn it together!" 🦊<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="two-col">
+      <div class="sc"><h2>Digital Footprint</h2><p style="font-size:.9rem">The trail of personal data left behind each time you use the internet — websites visited, emails sent, social media posts.</p><ul style="margin-top:.5rem"><li>Daily activities also create data — bank cards, maps, doctor bookings</li><li>Phone movements tracked between masts</li><li>Third parties (advertisers, employers, law enforcement) collect &amp; use this data</li></ul></div>
+      <div class="sc" style="border-left-color:var(--gold)"><h2>Benefits &amp; Drawbacks</h2><ul style="list-style:none;padding:0"><li class="pro" style="margin-bottom:.4rem"><strong>Personalisation</strong> — offers tailored to preferences.</li><li class="pro" style="margin-bottom:.4rem"><strong>Convenience</strong> — details entered once.</li><li class="con" style="margin-bottom:.4rem"><strong>Privacy</strong> — not always obvious who collects or shares data.</li><li class="con" style="margin-bottom:.4rem"><strong>Security</strong> — data breaches occur frequently.</li><li class="con" style="margin-bottom:.4rem"><strong>Discrimination</strong> — data analysis could result in discrimination.</li><li class="con"><strong>Civil Liberties</strong> — police could wrongly associate innocent people.</li></ul></div>
+    </div>
+    <div class="sc"><h2>Owning the Data — Ethical Issues</h2><table><tr><td>When someone posts a photo on social media, they retain the IP but the <strong>company</strong> can do what it wants with the photo.</td><td>Users own their names/addresses, but it's less clear who owns data about their <strong>activity</strong> on a website.</td></tr><tr><td>Medical records are <strong>not</strong> the patient's property — in the UK they belong to the NHS. Patients only have the right to view them.</td><td>Online retailers sell shoppers' purchase data to other retailers. Google sells people's search histories.</td></tr></table></div>
+    <div class="rb"><strong>Data Protection Act 2018</strong>The DPA 2018 has strict rules about the collection and use of personal data. See the Legislation page for the full principles.</div>
+    <div class="eli-row bot" onclick="eliSpeak('I am ready for my exam now! Personal data, digital footprints, ethics, all in my head!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"I'm ready for my exam now! Personal data, footprints, ethics — all in my head!" 🎉<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="quiz-sec">
+      <div class="qeli"><div class="fxs eli-fox"></div><p>Want a quiz? 🦊</p></div>
+      <div class="qcontent"><h3>Test Yourself — Personal Data</h3>
+        <div class="qbtns">
+          <button class="qbtn" onclick="startQuiz('personaldata','mcq')">Multiple Choice</button>
+          <button class="qbtn" onclick="startQuiz('personaldata','writing')">Writing Questions</button>
+          <button class="qbtn" onclick="startQuiz('personaldata','fill')">Fill in the Blanks</button>
+          <button class="qbtn" onclick="startQuiz('personaldata','mix')">Mix of Everything</button>
+          <button class="qbtn exam-btn" onclick="startQuiz('personaldata','exam')">📋 Exam Style</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ THREATS 1 ══════════ -->
+<div id="threats1" class="page content-page">
+  <div class="page-hero"><h1>Threats to Digital Systems 1</h1><p class="sub">A cyberattack is a malicious attempt by a hacker to gain unauthorised access to a digital system in order to cause damage or steal data.</p></div>
+  <div class="page-body">
+    <div class="eli-row" onclick="eliSpeak('Hmm, malware and cyberattacks! I am a bit fuzzy — let us figure it out!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"Hmm, malware and cyberattacks… I'm a bit fuzzy. Let's figure it out!" 🦊<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="sc"><h2>Malware</h2><p style="margin-bottom:.8rem">Malware is a general term for malicious software. Devices become infected when users click attachments or follow links to harmful websites.</p>
+      <table>
+        <tr><th>Hacker's Goal</th><th>Type of Malware &amp; How It Works</th></tr>
+        <tr><td>Infect with virus/worm — cause slow running, crashes, data damage</td><td><strong>Virus</strong> — inserts into a program, lies hidden, makes copies and passes via email/social media.<br><strong>Worm</strong> — moves device to device across a network independently, without needing a host program.</td></tr>
+        <tr><td>Backdoor access, ransomware, data harvesting, webcam hijacking</td><td><strong>Trojan</strong> — disguised as legitimate software. Runs every time computer starts. Delivers <strong>ransomware</strong> that encrypts files — victim must pay to decrypt.</td></tr>
+        <tr><td>Spy on a user</td><td><strong>Keylogger</strong> — secretly records keystrokes to extract passwords and card numbers.</td></tr>
+        <tr><td>Create a botnet for DDoS attacks</td><td><strong>Botnet</strong> — hijacks IoT devices (cameras, fitness trackers) as zombie devices. A <strong>DDoS attack</strong> floods a network with traffic causing it to crash.</td></tr>
+      </table>
+    </div>
+    <div class="ab"><h3>Types of Hacker</h3><ul><li><strong>Black-hat hackers</strong> — cybercriminals who break into systems to cause harm.</li><li><strong>White-hat hackers</strong> — help organisations strengthen their defences against cyberattacks.</li></ul></div>
+    <div class="eli-row bot" onclick="eliSpeak('I am ready for my exam now! Threats to digital systems one, nailed it!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"I'm ready for my exam now! Threats 1 — nailed it!" 🎉<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="quiz-sec">
+      <div class="qeli"><div class="fxs eli-fox"></div><p>Want a quiz? 🦊</p></div>
+      <div class="qcontent"><h3>Test Yourself — Threats 1</h3>
+        <div class="qbtns">
+          <button class="qbtn" onclick="startQuiz('threats1','mcq')">Multiple Choice</button>
+          <button class="qbtn" onclick="startQuiz('threats1','writing')">Writing Questions</button>
+          <button class="qbtn" onclick="startQuiz('threats1','fill')">Fill in the Blanks</button>
+          <button class="qbtn" onclick="startQuiz('threats1','mix')">Mix of Everything</button>
+          <button class="qbtn exam-btn" onclick="startQuiz('threats1','exam')">📋 Exam Style</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ THREATS 2 ══════════ -->
+<div id="threats2" class="page content-page">
+  <div class="page-hero"><h1>Threats to Digital Systems 2</h1><p class="sub">A technical vulnerability is a hardware, software or configuration fault that makes it easier for a hacker to attack — known as a security hole.</p></div>
+  <div class="page-body">
+    <div class="eli-row" onclick="eliSpeak('Hmm, technical vulnerabilities! A bit fuzzy — let us learn together!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"Hmm, technical vulnerabilities… a bit fuzzy. Let's learn together!" 🦊<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="sc"><h2>Technical Vulnerabilities Hackers Exploit</h2>
+      <table>
+        <tr><th>Vulnerability</th><th>How It Works</th></tr>
+        <tr><td><strong>Unpatched software</strong></td><td>Hackers share known vulnerabilities and target them. A <strong>zero-day vulnerability</strong> has no patch yet — hackers launch a <strong>zero-day attack</strong> before a fix is produced.</td></tr>
+        <tr><td><strong>Out-of-date anti-malware</strong></td><td>Anti-malware works by matching files against known <strong>malware signatures</strong>. If the database isn't updated, new malware signatures won't be detected.</td></tr>
+        <tr><td><strong>Open ports</strong></td><td>Services use ports to send/receive data. Hackers use <strong>port scanning</strong> to find which services are running and identify attack targets.</td></tr>
+        <tr><td><strong>Default admin passwords</strong></td><td>Routers, modems and servers ship with factory default passwords. Hackers look these up and use password-cracking software to gain access.</td></tr>
+      </table>
+    </div>
+    <div class="eli-row bot" onclick="eliSpeak('I am ready for my exam now! Technical vulnerabilities, sorted!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"I'm ready for my exam now! Technical vulnerabilities — sorted!" 🎉<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="quiz-sec">
+      <div class="qeli"><div class="fxs eli-fox"></div><p>Want a quiz? 🦊</p></div>
+      <div class="qcontent"><h3>Test Yourself — Threats 2</h3>
+        <div class="qbtns">
+          <button class="qbtn" onclick="startQuiz('threats2','mcq')">Multiple Choice</button>
+          <button class="qbtn" onclick="startQuiz('threats2','writing')">Writing Questions</button>
+          <button class="qbtn" onclick="startQuiz('threats2','fill')">Fill in the Blanks</button>
+          <button class="qbtn" onclick="startQuiz('threats2','mix')">Mix of Everything</button>
+          <button class="qbtn exam-btn" onclick="startQuiz('threats2','exam')">📋 Exam Style</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ THREATS 3 ══════════ -->
+<div id="threats3" class="page content-page">
+  <div class="page-hero"><h1>Threats to Digital Systems 3</h1><p class="sub">Some hackers use social engineering techniques to make people reveal confidential information or install harmful software. Social engineering exploits human nature.</p></div>
+  <div class="page-body">
+    <div class="eli-row" onclick="eliSpeak('Social engineering! Very sneaky stuff. I am a bit fuzzy — let us go through it!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"Social engineering — very sneaky stuff. I'm a bit fuzzy! Let's go through it!" 🦊<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="sc"><h2>Social Engineering Techniques</h2>
+      <table>
+        <tr><th>Technique</th><th>How It Works</th></tr>
+        <tr><td><strong>Phishing</strong></td><td>Victims receive a fake email from a seemingly reputable source with a link to a fake website. They're asked to enter login or card details, which are harvested. Sent as bulk mailings to thousands of potential victims.</td></tr>
+        <tr><td><strong>Pretexting (Blagging)</strong></td><td>Hacker pretends to be from a trusted organisation, creates a fake emergency and panics the victim into divulging confidential information.</td></tr>
+        <tr><td><strong>Baiting</strong></td><td>Victims offered a free download (e.g. music, movie preview) bundled with malware. Hackers may also leave infected USB sticks for victims to find and plug in.</td></tr>
+        <tr><td><strong>Quid pro quo</strong></td><td>Victims provide login details in exchange for a service (e.g. free software upgrade). The attacker uses this opportunity to install malware.</td></tr>
+        <tr><td><strong>Shoulder surfing</strong></td><td>Hacker looks over a victim's shoulder, uses binoculars or a camera to note login names, passwords or PINs.</td></tr>
+      </table>
+    </div>
+    <div class="rb"><strong>Signs of a phishing email</strong> — poorly written with spelling mistakes • asks you to click a link • creates urgency • suspicious attachment • email address doesn't look genuine • uses a generic greeting like "Dear Customer"</div>
+    <div class="eli-row bot" onclick="eliSpeak('I am ready for my exam now! Social engineering, I will not be tricked!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"I'm ready for my exam now! Social engineering — I won't be tricked!" 🎉<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="quiz-sec">
+      <div class="qeli"><div class="fxs eli-fox"></div><p>Want a quiz? 🦊</p></div>
+      <div class="qcontent"><h3>Test Yourself — Threats 3</h3>
+        <div class="qbtns">
+          <button class="qbtn" onclick="startQuiz('threats3','mcq')">Multiple Choice</button>
+          <button class="qbtn" onclick="startQuiz('threats3','writing')">Writing Questions</button>
+          <button class="qbtn" onclick="startQuiz('threats3','fill')">Fill in the Blanks</button>
+          <button class="qbtn" onclick="startQuiz('threats3','mix')">Mix of Everything</button>
+          <button class="qbtn exam-btn" onclick="startQuiz('threats3','exam')">📋 Exam Style</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PROTECTING SYSTEMS 1 ══════════ -->
+<div id="protect1" class="page content-page">
+  <div class="page-hero"><h1>Protecting Digital Systems 1</h1><p class="sub">Defence-in-depth uses a combination of mechanisms so that if an attacker gets past one, they meet another.</p></div>
+  <div class="page-body">
+    <div class="eli-row" onclick="eliSpeak('Firewalls and encryption! A bit fuzzy — let us protect our systems together!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"Firewalls and encryption — a bit fuzzy! Let's protect our systems together!" 🦊<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="two-col">
+      <div class="sc"><h2>Firewall</h2><ul><li>First line of defence for a networked device</li><li>Acts as a barrier between internal network and the internet</li><li>Monitors incoming and outgoing traffic using pre-defined rules</li><li>Spots suspicious activity — e.g. users visiting harmful websites or downloading from file-sharing sites</li></ul></div>
+      <div class="sc"><h2>Encryption</h2><ul><li>Converts data into a scrambled format that can only be read with a <strong>key</strong></li><li>Doesn't prevent theft but protects <strong>confidentiality</strong></li><li><strong>Symmetric encryption</strong> — same key to encrypt and decrypt (key could be intercepted)</li><li><strong>Asymmetric encryption</strong> — public key to encrypt, private key (recipient only) to decrypt (more secure)</li></ul></div>
+    </div>
+    <div class="sc"><h2>Anti-Malware Software</h2>
+      <div class="two-col" style="gap:1rem">
+        <ul>
+          <li>Scans files and compares with a library of known <strong>malware signatures</strong></li>
+          <li>Quarantines suspicious files until user decides to delete or allow</li>
+          <li>Must be kept up to date — new malware is released constantly</li>
+        </ul>
+        <ul>
+          <li><strong>Static heuristic analysis</strong> — compares source code of suspicious file with known malware; flags if enough code matches</li>
+          <li><strong>Dynamic heuristic analysis</strong> — runs file in a virtual machine (sandbox) and examines each command for suspicious behaviour</li>
+        </ul>
+      </div>
+    </div>
+    <div class="eli-row bot" onclick="eliSpeak('I am ready for my exam now! Firewalls, encryption, anti-malware — bring it on!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"I'm ready for my exam now! Firewalls, encryption, anti-malware — bring it on!" 🎉<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="quiz-sec">
+      <div class="qeli"><div class="fxs eli-fox"></div><p>Want a quiz? 🦊</p></div>
+      <div class="qcontent"><h3>Test Yourself — Protecting Systems 1</h3>
+        <div class="qbtns">
+          <button class="qbtn" onclick="startQuiz('protect1','mcq')">Multiple Choice</button>
+          <button class="qbtn" onclick="startQuiz('protect1','writing')">Writing Questions</button>
+          <button class="qbtn" onclick="startQuiz('protect1','fill')">Fill in the Blanks</button>
+          <button class="qbtn" onclick="startQuiz('protect1','mix')">Mix of Everything</button>
+          <button class="qbtn exam-btn" onclick="startQuiz('protect1','exam')">📋 Exam Style</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PROTECTING SYSTEMS 2 ══════════ -->
+<div id="protect2" class="page content-page">
+  <div class="page-hero"><h1>Protecting Digital Systems 2</h1><p class="sub">An organisation's systems and data must be protected from threats including natural disasters, technical failures and the accidental or malicious actions of employees.</p></div>
+  <div class="page-body">
+    <div class="eli-row" onclick="eliSpeak('Backup, recovery and acceptable use policies! Let us go through it together!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"Backup, recovery and AUPs — let's go through it!" 🦊<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="two-col">
+      <div class="sc"><h2>Backup &amp; Recovery</h2><ul><li>Backup = making a copy of data stored on a <strong>different device in a different location</strong> (offsite or cloud)</li><li>Recovery = restoring data/system from backup — may include relocating staff and equipment</li><li>Backing up is often automated</li></ul>
+        <div style="margin-top:.8rem" class="sl">Two common backup types</div>
+        <ul><li><strong>Full backup</strong> — complete copy of all data regardless of changes</li><li><strong>Incremental backup</strong> — copies only new files and those changed since the last backup</li></ul>
+        <div style="margin-top:.8rem" class="sl">RAID</div>
+        <p style="font-size:.9rem">Contents of each hard disk are replicated on a second disk. If one fails, the other takes over — the server doesn't need to shut down.</p>
+      </div>
+      <div class="sc"><h2>Acceptable Use Policy (AUP)</h2><p style="font-size:.9rem;margin-bottom:.6rem">An AUP is a collection of rules users must follow. It reduces the risk of social engineering by making users aware of appropriate behaviour.</p>
+        <div class="sl">Appropriate behaviour</div>
+        <ul><li class="pro">Log off or lock screen before leaving a computer unattended</li><li class="pro">Use a secure password and don't disclose it</li><li class="pro">Exercise caution when opening email attachments</li></ul>
+        <div style="margin-top:.8rem" class="sl">Inappropriate behaviour</div>
+        <ul><li class="con">Install software downloaded from the web</li><li class="con">Plug a memory stick into a USB slot</li><li class="con">Give out confidential information over the phone or email</li><li class="con">Remove data from premises without authority</li><li class="con">Access social media in work time</li></ul>
+        <p style="margin-top:.6rem;font-size:.88rem">Users must sign the AUP. Training is often provided to reinforce it.</p>
+      </div>
+    </div>
+    <div class="eli-row bot" onclick="eliSpeak('I am ready for my exam now! Backup, recovery and AUPs — all in my head!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"I'm ready for my exam now! Backup, recovery and AUPs — all in my head!" 🎉<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="quiz-sec">
+      <div class="qeli"><div class="fxs eli-fox"></div><p>Want a quiz? 🦊</p></div>
+      <div class="qcontent"><h3>Test Yourself — Protecting Systems 2</h3>
+        <div class="qbtns">
+          <button class="qbtn" onclick="startQuiz('protect2','mcq')">Multiple Choice</button>
+          <button class="qbtn" onclick="startQuiz('protect2','writing')">Writing Questions</button>
+          <button class="qbtn" onclick="startQuiz('protect2','fill')">Fill in the Blanks</button>
+          <button class="qbtn" onclick="startQuiz('protect2','mix')">Mix of Everything</button>
+          <button class="qbtn exam-btn" onclick="startQuiz('protect2','exam')">📋 Exam Style</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ INTELLECTUAL PROPERTY 1 ══════════ -->
+<div id="ip1" class="page content-page">
+  <div class="page-hero"><h1>Protecting Intellectual Property 1</h1><p class="sub">Intellectual property (IP) is a unique creation of the human mind — an invention, computer program or graphic image. IP is protected by the Copyright Designs and Patent Act 1988.</p></div>
+  <div class="page-body">
+    <div class="eli-row" onclick="eliSpeak('Copyright, patents and trademarks! I am a bit fuzzy — let us learn it together!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"Copyright, patents and trademarks — a bit fuzzy! Let's learn it!" 🦊<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="two-col">
+      <div class="sc"><h2>Copyright</h2><ul><li>Protects novels, textbooks, programs, images, films and music</li><li>Automatic — no need to register or pay a fee</li><li>Holder has exclusive right to publish, copy, distribute and sell</li><li>Lasts <strong>70 years</strong> after the death of the copyright holder</li><li>© symbol indicates copyright — protects the <em>expression</em> of an idea, not the idea itself</li></ul></div>
+      <div class="sc"><h2>Licensing</h2><p style="font-size:.9rem;margin-bottom:.5rem">A <strong>licence</strong> permits a third party to use copyrighted work. A software licence is a legally binding contract.</p>
+        <ul>
+          <li><strong>Creative Commons</strong> — others can use, build upon and distribute, with conditions</li>
+          <li><strong>Attribution non-commercial</strong> — use/copy for non-commercial purposes only; creator credited</li>
+          <li><strong>Attribution commercial</strong> — same rights plus commercial use</li>
+          <li><strong>Public domain</strong> — can be used without permission or attribution for any purpose</li>
+        </ul>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="sc"><h2>Patents</h2><ul><li>Protect new inventions — what they do and how they work</li><li>Must be applied for; applicant must prove the invention is unique</li><li>Patent holder has exclusive right to make, use and sell for <strong>20 years</strong></li></ul>
+        <div style="margin-top:.8rem" class="sl">Disadvantages of patents</div>
+        <ul><li>Companies (Apple, Google, Microsoft) spend vast sums fighting patent battles instead of R&amp;D</li></ul>
+      </div>
+      <div class="sc"><h2>Trademarks</h2><ul><li>Unique logos, strap lines, colours and words can be registered as trademarks</li><li>® = officially registered trademark</li><li>™ = trademark not yet officially registered</li><li>Used to distinguish a company's goods and protect their brand</li><li>Registration lasts <strong>10 years</strong></li></ul></div>
+    </div>
+    <div class="eli-row bot" onclick="eliSpeak('I am ready for my exam now! Copyright, patents, trademarks — all protected!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"I'm ready for my exam now! Copyright, patents, trademarks — all protected!" 🎉<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="quiz-sec">
+      <div class="qeli"><div class="fxs eli-fox"></div><p>Want a quiz? 🦊</p></div>
+      <div class="qcontent"><h3>Test Yourself — Intellectual Property 1</h3>
+        <div class="qbtns">
+          <button class="qbtn" onclick="startQuiz('ip1','mcq')">Multiple Choice</button>
+          <button class="qbtn" onclick="startQuiz('ip1','writing')">Writing Questions</button>
+          <button class="qbtn" onclick="startQuiz('ip1','fill')">Fill in the Blanks</button>
+          <button class="qbtn" onclick="startQuiz('ip1','mix')">Mix of Everything</button>
+          <button class="qbtn exam-btn" onclick="startQuiz('ip1','exam')">📋 Exam Style</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ INTELLECTUAL PROPERTY 2 ══════════ -->
+<div id="ip2" class="page content-page">
+  <div class="page-hero"><h1>Protecting Intellectual Property 2</h1><p class="sub">Computer users can choose between open-source and proprietary software. Open-source code is publicly accessible; proprietary software is closed-source.</p></div>
+  <div class="page-body">
+    <div class="eli-row" onclick="eliSpeak('Open source versus proprietary software! I am a bit fuzzy — let us dive in!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"Open-source vs proprietary software — a bit fuzzy! Let's dive in!" 🦊<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="two-col">
+      <div class="sc" style="border-left-color:var(--green-light)"><h2>Open-Source Software</h2><p style="font-size:.88rem;margin-bottom:.5rem">Distributed with a licence allowing anyone to use, view, modify and share the source code.</p>
+        <ul>
+          <li class="pro">Users have access to the source code</li>
+          <li class="pro">Can modify and distribute freely</li>
+          <li class="pro">Can be installed on any number of machines</li>
+          <li class="pro">Community support</li>
+          <li class="pro">Mostly free to use</li>
+          <li class="con">May not be bug-free or fully tested</li>
+          <li class="con">May need specialist knowledge to install</li>
+        </ul>
+        <p style="margin-top:.6rem;font-size:.82rem;color:#888">Examples: LibreOffice, Linux, Android, Firefox, Apache</p>
+      </div>
+      <div class="sc" style="border-left-color:var(--rust)"><h2>Proprietary Software</h2><p style="font-size:.88rem;margin-bottom:.5rem">Owned by an individual or company. Source code protected by copyright — illegal to modify or share.</p>
+        <ul>
+          <li class="pro">Thoroughly tested before release</li>
+          <li class="pro">Supported by dedicated developer team</li>
+          <li class="pro">Patches developed speedily for new vulnerabilities</li>
+          <li class="pro">Extensive third-party support (books, tutorials)</li>
+          <li class="con">No access to source code</li>
+          <li class="con">Cannot modify the software</li>
+          <li class="con">Usually paid for, licensed per-user/per-machine</li>
+        </ul>
+        <p style="margin-top:.6rem;font-size:.82rem;color:#888">Examples: Microsoft Windows, iTunes, MacOS, Adobe Photoshop</p>
+      </div>
+    </div>
+    <div class="eli-row bot" onclick="eliSpeak('I am ready for my exam now! Open source, proprietary, I know them all!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"I'm ready for my exam now! Open-source, proprietary — I know them all!" 🎉<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="quiz-sec">
+      <div class="qeli"><div class="fxs eli-fox"></div><p>Want a quiz? 🦊</p></div>
+      <div class="qcontent"><h3>Test Yourself — Intellectual Property 2</h3>
+        <div class="qbtns">
+          <button class="qbtn" onclick="startQuiz('ip2','mcq')">Multiple Choice</button>
+          <button class="qbtn" onclick="startQuiz('ip2','writing')">Writing Questions</button>
+          <button class="qbtn" onclick="startQuiz('ip2','fill')">Fill in the Blanks</button>
+          <button class="qbtn" onclick="startQuiz('ip2','mix')">Mix of Everything</button>
+          <button class="qbtn exam-btn" onclick="startQuiz('ip2','exam')">📋 Exam Style</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ARTIFICIAL INTELLIGENCE ══════════ -->
+<div id="ai" class="page content-page">
+  <div class="page-hero"><h1>Artificial Intelligence (AI)</h1><p class="sub">AI affects our lives in many ways. While it has obvious benefits, it also raises important ethical and legal issues.</p></div>
+  <div class="page-body">
+    <div class="eli-row" onclick="eliSpeak('Artificial intelligence! Even I run on AI! A bit fuzzy though — let us learn it!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"Artificial intelligence — even I run on AI! A bit fuzzy though. Let's learn it!" 🦊<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="two-col">
+      <div class="sc"><h2>Artificial Intelligence</h2><p>Computer systems capable of performing tasks that typically require human intelligence — pattern recognition, decision making, problem solving.</p></div>
+      <div class="sc"><h2>Machine Learning</h2><p>A subset of AI. Algorithms learn by looking for rules and patterns in real-time data. They get progressively better at tasks without having specific rules set out in their programs.</p></div>
+    </div>
+    <div class="two-col">
+      <div class="sc"><h2>Narrow AI</h2><p style="font-size:.9rem;margin-bottom:.5rem">Designed for a <strong>single task or limited range</strong>. Cannot transfer knowledge to other tasks — fails outside its 'problem space'.</p>
+        <p style="font-size:.88rem">Robots are programmable machines that interact with the physical world via sensors and actuators. Some are AI-controlled.</p>
+      </div>
+      <div class="sc"><h2>Examples of Narrow AI</h2><ul><li>Email spam filters</li><li>Social media monitoring tools</li><li>Facial and fingerprint recognition</li><li>Content recommendations</li><li>Voice recognition in digital assistants</li><li>Self-driving cars</li><li>Lethal autonomous weapons systems</li></ul></div>
+    </div>
+    <div class="two-col">
+      <div class="sc"><h2>Algorithmic Bias</h2><p style="font-size:.9rem;margin-bottom:.5rem">Some AI algorithms make prejudiced decisions that discriminate against certain individuals. Caused by:</p>
+        <ul><li>Biased training dataset</li><li>Design flaw causing the algorithm to exaggerate bias</li><li>Developers unintentionally incorporating their own prejudices</li></ul>
+      </div>
+      <div class="sc"><h2>Responsibility</h2><p style="font-size:.9rem;margin-bottom:.5rem">The 'black-box' nature of AI makes it hard to determine who is <strong>accountable</strong> when things go wrong. Could be:</p>
+        <ul><li><strong>Creator of the algorithm</strong> — an error causes unpredictable behaviour</li><li><strong>Supplier of the data</strong> — biased sample data leads to errors</li><li><strong>User of the algorithm</strong> — overrules or fails to exercise judgement</li></ul>
+      </div>
+    </div>
+    <div class="eli-row bot" onclick="eliSpeak('I am ready for my exam now! Artificial intelligence, machine learning, algorithmic bias — all sorted!')">
+      <div class="fx eli-fox"></div>
+      <div class="eli-bubble">"I'm ready for my exam now! AI, machine learning, algorithmic bias — all sorted!" 🎉<span>— Eli the Fox</span><span class="click-hint">👆 Click Eli to hear him!</span></div>
+    </div>
+    <div class="quiz-sec">
+      <div class="qeli"><div class="fxs eli-fox"></div><p>Want a quiz? 🦊</p></div>
+      <div class="qcontent"><h3>Test Yourself — Artificial Intelligence</h3>
+        <div class="qbtns">
+          <button class="qbtn" onclick="startQuiz('ai','mcq')">Multiple Choice</button>
+          <button class="qbtn" onclick="startQuiz('ai','writing')">Writing Questions</button>
+          <button class="qbtn" onclick="startQuiz('ai','fill')">Fill in the Blanks</button>
+          <button class="qbtn" onclick="startQuiz('ai','mix')">Mix of Everything</button>
+          <button class="qbtn exam-btn" onclick="startQuiz('ai','exam')">📋 Exam Style</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ELI'S SHOP ══════════ -->
+<div id="shoppage" class="page content-page">
+  <div class="shop-hero">
+    <h1>🦊 Eli's Skin Shop</h1>
+    <p>Earn XP by answering questions correctly, then spend it on outfits for Eli!</p>
+    <p style="margin-top:.4rem;font-size:.85rem;opacity:.65">20 XP per correct answer • Equipped skin appears everywhere</p>
+  </div>
+  <div class="shop-body">
+    <div style="display:flex;align-items:center;gap:14px;background:var(--green-dark);border-radius:10px;padding:1.2rem 1.6rem;margin-bottom:1.5rem;">
+      <span style="font-size:2rem">⭐</span>
+      <div>
+        <div style="font-family:'Playfair Display',serif;color:var(--gold);font-size:1.3rem" id="shopXpBig">0 XP</div>
+        <div style="color:rgba(255,255,255,.7);font-size:.85rem">Your current balance</div>
+      </div>
+    </div>
+    <div class="shop-grid" id="shopGrid"><!-- filled by JS --></div>
+  </div>
+</div>
+
+<!-- ══════════ QUIZ PAGE ══════════ -->
+<div id="quizpage" class="page">
+  <div class="qhdr"><h1 id="qtitle">Quiz</h1><p id="qsubtitle"></p></div>
+  <div class="qbody">
+    <div class="qprog"><div class="qprogf" id="qfill" style="width:0%"></div></div>
+    <div id="qquestions"></div>
+    <div class="scorescreen" id="scorescreen">
+      <div class="scorebig" id="scorenum"></div>
+      <div class="scoremsg" id="scoremsg"></div>
+      <br><button class="backbtn" onclick="goBack()" style="margin-top:1.5rem;padding:.7rem 2rem;font-size:1rem">← Back to page</button>
+    </div>
+    <div id="qnav" style="margin-top:1.5rem;display:none"><button class="backbtn" onclick="goBack()">← Exit Quiz</button></div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════
+   SKIN DEFINITIONS
+   Each skin defines an SVG overlay drawn on top of Eli
+   using the regular fox viewBox (0 0 80 80).
+   The wave fox uses a 110x90 viewBox — skins scale via transform.
+═══════════════════════════════════════ */
+const SKINS = [
+  {
+    id: 'default',
+    name: 'Default Eli',
+    cost: 0,
+    owned: true,
+    desc: 'Plain and proud.',
+    // No overlay — base fox
+    overlay: () => '',
+    waveOverlay: () => ''
+  },
+  {
+    id: 'formal',
+    name: 'Formal Eli',
+    cost: 50,
+    owned: false,
+    desc: 'Sharp suit. Ready for a board meeting.',
+    // Tie + shirt collar on regular fox (viewBox 80x80)
+    overlay: () => `
+      <!-- white shirt collar -->
+      <polygon points="36,62 40,68 44,62 42,58 38,58" fill="#fff" stroke="#ccc" stroke-width=".5"/>
+      <!-- tie -->
+      <polygon points="39,62 41,62 42,72 40,74 38,72" fill="#8b0000"/>
+      <!-- tie knot -->
+      <ellipse cx="40" cy="62" rx="2.5" ry="2" fill="#6b0000"/>
+      <!-- collar left -->
+      <polygon points="36,62 32,58 37,58" fill="#fff" stroke="#ccc" stroke-width=".5"/>
+      <!-- collar right -->
+      <polygon points="44,62 48,58 43,58" fill="#fff" stroke="#ccc" stroke-width=".5"/>
+    `,
+    waveOverlay: () => `
+      <polygon points="46,67 50,73 54,67 52,63 48,63" fill="#fff" stroke="#ccc" stroke-width=".5"/>
+      <polygon points="49,67 51,67 52,77 50,79 48,77" fill="#8b0000"/>
+      <ellipse cx="50" cy="67" rx="2.5" ry="2" fill="#6b0000"/>
+      <polygon points="46,67 42,63 47,63" fill="#fff" stroke="#ccc" stroke-width=".5"/>
+      <polygon points="54,67 58,63 53,63" fill="#fff" stroke="#ccc" stroke-width=".5"/>
+    `
+  },
+  {
+    id: 'king',
+    name: 'King Eli',
+    cost: 100,
+    owned: false,
+    desc: 'All hail the King of Computer Science.',
+    overlay: () => `
+      <!-- crown base -->
+      <rect x="26" y="18" width="28" height="9" rx="2" fill="#f5c93a" stroke="#c9a84c" stroke-width="1"/>
+      <!-- crown points -->
+      <polygon points="26,18 29,8 32,18" fill="#f5c93a" stroke="#c9a84c" stroke-width=".8"/>
+      <polygon points="38,18 40,6 42,18" fill="#f5c93a" stroke="#c9a84c" stroke-width=".8"/>
+      <polygon points="48,18 51,8 54,18" fill="#f5c93a" stroke="#c9a84c" stroke-width=".8"/>
+      <!-- jewels -->
+      <circle cx="40" cy="23" r="3" fill="#e83030"/>
+      <circle cx="31" cy="22" r="2" fill="#3070e8"/>
+      <circle cx="49" cy="22" r="2" fill="#30c850"/>
+    `,
+    waveOverlay: () => `
+      <rect x="36" y="14" width="28" height="9" rx="2" fill="#f5c93a" stroke="#c9a84c" stroke-width="1"/>
+      <polygon points="36,14 39,4 42,14" fill="#f5c93a" stroke="#c9a84c" stroke-width=".8"/>
+      <polygon points="48,14 50,2 52,14" fill="#f5c93a" stroke="#c9a84c" stroke-width=".8"/>
+      <polygon points="58,14 61,4 64,14" fill="#f5c93a" stroke="#c9a84c" stroke-width=".8"/>
+      <circle cx="50" cy="19" r="3" fill="#e83030"/>
+      <circle cx="41" cy="18" r="2" fill="#3070e8"/>
+      <circle cx="59" cy="18" r="2" fill="#30c850"/>
+    `
+  },
+  {
+    id: 'batman',
+    name: 'Batman Eli',
+    cost: 350,
+    owned: false,
+    desc: 'I am the night. Also a fox.',
+    overlay: () => `
+      <!-- batman cowl / helmet -->
+      <ellipse cx="40" cy="32" rx="16" ry="14" fill="#1a1a1a"/>
+      <!-- bat ears -->
+      <polygon points="26,26 22,8 32,22" fill="#1a1a1a"/>
+      <polygon points="54,26 58,8 48,22" fill="#1a1a1a"/>
+      <!-- eye holes -->
+      <ellipse cx="34" cy="34" rx="4" ry="2.8" fill="#fff" opacity=".9"/>
+      <ellipse cx="46" cy="34" rx="4" ry="2.8" fill="#fff" opacity=".9"/>
+      <!-- pupils -->
+      <ellipse cx="34" cy="34" rx="2.5" ry="2" fill="#1a1a1a"/>
+      <ellipse cx="46" cy="34" rx="2.5" ry="2" fill="#1a1a1a"/>
+      <!-- chin guard -->
+      <rect x="33" y="43" width="14" height="5" rx="2" fill="#1a1a1a"/>
+      <!-- bat symbol on chest -->
+      <path d="M34,58 Q40,52 46,58 Q40,56 34,58Z" fill="#1a1a1a"/>
+      <path d="M36,58 Q40,54 44,58" fill="#1a1a1a"/>
+    `,
+    waveOverlay: () => `
+      <ellipse cx="50" cy="34" rx="16" ry="14" fill="#1a1a1a"/>
+      <polygon points="36,28 32,10 42,24" fill="#1a1a1a"/>
+      <polygon points="64,28 68,10 58,24" fill="#1a1a1a"/>
+      <ellipse cx="44" cy="36" rx="4" ry="2.8" fill="#fff" opacity=".9"/>
+      <ellipse cx="56" cy="36" rx="4" ry="2.8" fill="#fff" opacity=".9"/>
+      <ellipse cx="44" cy="36" rx="2.5" ry="2" fill="#1a1a1a"/>
+      <ellipse cx="56" cy="36" rx="2.5" ry="2" fill="#1a1a1a"/>
+      <rect x="43" y="45" width="14" height="5" rx="2" fill="#1a1a1a"/>
+      <path d="M44,63 Q50,57 56,63 Q50,61 44,63Z" fill="#1a1a1a"/>
+    `
+  },
+  {
+    id: 'matrix',
+    name: 'Agent Eli',
+    cost: 500,
+    owned: false,
+    desc: 'Mr Fox. Follow the white rabbit.',
+    overlay: () => `
+      <!-- black suit -->
+      <ellipse cx="40" cy="60" rx="16" ry="12" fill="#111"/>
+      <ellipse cx="40" cy="62" rx="8" ry="7" fill="#f5e8d5"/>
+      <!-- white shirt -->
+      <polygon points="37,60 40,66 43,60 42,56 38,56" fill="#eee"/>
+      <!-- tie -->
+      <polygon points="39,60 41,60 41.5,70 40,72 38.5,70" fill="#111"/>
+      <!-- Matrix sunglasses — wide visor style -->
+      <rect x="26" y="31" width="28" height="7" rx="3.5" fill="#111"/>
+      <!-- shine -->
+      <rect x="27" y="32" width="10" height="3" rx="1.5" fill="#333" opacity=".7"/>
+      <rect x="43" y="32" width="10" height="3" rx="1.5" fill="#333" opacity=".7"/>
+      <!-- arms -->
+      <line x1="26" y1="34" x2="22" y2="34" stroke="#111" stroke-width="2"/>
+      <line x1="54" y1="34" x2="58" y2="34" stroke="#111" stroke-width="2"/>
+    `,
+    waveOverlay: () => `
+      <ellipse cx="50" cy="62" rx="16" ry="12" fill="#111"/>
+      <ellipse cx="50" cy="64" rx="8" ry="7" fill="#f5e8d5"/>
+      <polygon points="47,62 50,68 53,62 52,58 48,58" fill="#eee"/>
+      <polygon points="49,62 51,62 51.5,72 50,74 48.5,72" fill="#111"/>
+      <rect x="36" y="33" width="28" height="7" rx="3.5" fill="#111"/>
+      <rect x="37" y="34" width="10" height="3" rx="1.5" fill="#333" opacity=".7"/>
+      <rect x="53" y="34" width="10" height="3" rx="1.5" fill="#333" opacity=".7"/>
+      <line x1="36" y1="36" x2="32" y2="36" stroke="#111" stroke-width="2"/>
+      <line x1="64" y1="36" x2="68" y2="36" stroke="#111" stroke-width="2"/>
+    `
+  },
+  {
+    id: 'truegold',
+    name: 'True Gold Eli',
+    cost: 1000,
+    owned: false,
+    desc: 'Legendary. The golden fox.',
+    overlay: () => `
+      <!-- gold body tint overlay -->
+      <ellipse cx="40" cy="54" rx="18" ry="14" fill="gold" opacity=".45"/>
+      <!-- gold head tint -->
+      <ellipse cx="40" cy="36" rx="14" ry="13" fill="gold" opacity=".4"/>
+      <!-- gold crown -->
+      <rect x="28" y="17" width="24" height="8" rx="2" fill="#f5c93a" stroke="#e8a020" stroke-width="1"/>
+      <polygon points="28,17 31,7 34,17" fill="#f5c93a" stroke="#e8a020" stroke-width=".8"/>
+      <polygon points="38,17 40,5 42,17" fill="#f5c93a" stroke="#e8a020" stroke-width=".8"/>
+      <polygon points="46,17 49,7 52,17" fill="#f5c93a" stroke="#e8a020" stroke-width=".8"/>
+      <circle cx="40" cy="21" r="2.5" fill="#e83030"/>
+      <circle cx="32" cy="21" r="1.8" fill="#fff"/>
+      <circle cx="48" cy="21" r="1.8" fill="#30c8ff"/>
+      <!-- gold sparkles -->
+      <text x="18" y="14" font-size="8" fill="#f5c93a">✦</text>
+      <text x="56" y="14" font-size="8" fill="#f5c93a">✦</text>
+      <text x="12" y="36" font-size="6" fill="#f5c93a">✦</text>
+      <text x="62" y="40" font-size="6" fill="#f5c93a">✦</text>
+    `,
+    waveOverlay: () => `
+      <ellipse cx="50" cy="62" rx="18" ry="15" fill="gold" opacity=".4"/>
+      <ellipse cx="50" cy="38" rx="16" ry="14" fill="gold" opacity=".35"/>
+      <rect x="38" y="14" width="24" height="8" rx="2" fill="#f5c93a" stroke="#e8a020" stroke-width="1"/>
+      <polygon points="38,14 41,4 44,14" fill="#f5c93a" stroke="#e8a020" stroke-width=".8"/>
+      <polygon points="48,14 50,2 52,14" fill="#f5c93a" stroke="#e8a020" stroke-width=".8"/>
+      <polygon points="56,14 59,4 62,14" fill="#f5c93a" stroke="#e8a020" stroke-width=".8"/>
+      <circle cx="50" cy="18" r="2.5" fill="#e83030"/>
+      <circle cx="42" cy="18" r="1.8" fill="#fff"/>
+      <circle cx="58" cy="18" r="1.8" fill="#30c8ff"/>
+      <text x="24" y="12" font-size="8" fill="#f5c93a">✦</text>
+      <text x="70" y="18" font-size="7" fill="#f5c93a">✦</text>
+    `
+  },
+  {
+    id: 'tade',
+    name: 'Tadé',
+    cost: 10,
+    owned: false,
+    desc: 'A soft, pink-spotted little friend. Not a fox.',
+    isFullReplace: true,  // replaces the entire fox SVG with a new character
+    // Full character SVG for regular slots (viewBox 80 80)
+    fullSVG: () => `<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+      <!-- body — rounded soft pink-red -->
+      <ellipse cx="40" cy="56" rx="20" ry="18" fill="#e87090"/>
+      <!-- belly — cream patch -->
+      <ellipse cx="40" cy="60" rx="12" ry="11" fill="#f5e8ee"/>
+      <!-- pink spots on body -->
+      <ellipse cx="30" cy="50" rx="5" ry="4" fill="#f0a0b8" opacity=".7"/>
+      <ellipse cx="50" cy="48" rx="4" ry="3.5" fill="#f0a0b8" opacity=".7"/>
+      <ellipse cx="44" cy="58" rx="3.5" ry="3" fill="#f0a0b8" opacity=".6"/>
+      <!-- legs -->
+      <ellipse cx="30" cy="72" rx="6" ry="4" fill="#e87090"/>
+      <ellipse cx="50" cy="72" rx="6" ry="4" fill="#e87090"/>
+      <!-- arms -->
+      <ellipse cx="20" cy="58" rx="5" ry="7" fill="#e87090" transform="rotate(-15,20,58)"/>
+      <ellipse cx="60" cy="58" rx="5" ry="7" fill="#e87090" transform="rotate(15,60,58)"/>
+      <!-- head — light grey/white with pink spots -->
+      <ellipse cx="40" cy="30" rx="18" ry="17" fill="#e8dce0"/>
+      <!-- pink spots on head -->
+      <ellipse cx="30" cy="24" rx="6" ry="5" fill="#f0b0c4" opacity=".75"/>
+      <ellipse cx="50" cy="22" rx="5" ry="4.5" fill="#f0b0c4" opacity=".7"/>
+      <ellipse cx="46" cy="34" rx="4" ry="3.5" fill="#f0b0c4" opacity=".6"/>
+      <!-- left ear -->
+      <ellipse cx="25" cy="16" rx="6" ry="7" fill="#e8dce0"/>
+      <ellipse cx="25" cy="16" rx="3.5" ry="4.5" fill="#f0b0c4" opacity=".5"/>
+      <!-- right ear -->
+      <ellipse cx="55" cy="16" rx="6" ry="7" fill="#e8dce0"/>
+      <ellipse cx="55" cy="16" rx="3.5" ry="4.5" fill="#f0b0c4" opacity=".5"/>
+      <!-- eyes — dark round, shiny -->
+      <circle cx="34" cy="30" r="3.5" fill="#1a1a2e"/>
+      <circle cx="46" cy="30" r="3.5" fill="#1a1a2e"/>
+      <circle cx="35.2" cy="28.8" r="1.2" fill="#fff"/>
+      <circle cx="47.2" cy="28.8" r="1.2" fill="#fff"/>
+      <!-- tiny nose -->
+      <ellipse cx="40" cy="37" rx="2" ry="1.3" fill="#c05070"/>
+      <!-- smile -->
+      <path d="M37,39 Q40,42 43,39" stroke="#c05070" stroke-width="1" fill="none"/>
+      <!-- tiny collar -->
+      <path d="M26,46 Q40,43 54,46" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>
+    </svg>`,
+    // Wave version — slightly wider canvas, arm raised
+    fullWaveSVG: () => `<svg viewBox="0 0 110 90" xmlns="http://www.w3.org/2000/svg" style="overflow:visible">
+      <!-- body -->
+      <ellipse cx="50" cy="62" rx="20" ry="18" fill="#e87090"/>
+      <ellipse cx="50" cy="66" rx="12" ry="11" fill="#f5e8ee"/>
+      <!-- spots on body -->
+      <ellipse cx="40" cy="56" rx="5" ry="4" fill="#f0a0b8" opacity=".7"/>
+      <ellipse cx="60" cy="54" rx="4" ry="3.5" fill="#f0a0b8" opacity=".7"/>
+      <!-- legs -->
+      <ellipse cx="40" cy="78" rx="6" ry="4" fill="#e87090"/>
+      <ellipse cx="60" cy="78" rx="6" ry="4" fill="#e87090"/>
+      <!-- left arm resting -->
+      <ellipse cx="30" cy="64" rx="5" ry="7" fill="#e87090" transform="rotate(-15,30,64)"/>
+      <!-- right arm waving — animated -->
+      <g class="fox-wave-arm" style="transform-origin:70px 58px">
+        <ellipse cx="74" cy="48" rx="5" ry="10" fill="#e87090" transform="rotate(-20,74,58)"/>
+        <circle cx="76" cy="40" r="5.5" fill="#e87090"/>
+        <!-- paw toes -->
+        <circle cx="72" cy="36" r="2.2" fill="#e87090"/>
+        <circle cx="76" cy="34" r="2.2" fill="#e87090"/>
+        <circle cx="80" cy="36" r="2.2" fill="#e87090"/>
+      </g>
+      <!-- head -->
+      <ellipse cx="50" cy="34" rx="18" ry="17" fill="#e8dce0"/>
+      <!-- spots on head -->
+      <ellipse cx="40" cy="28" rx="6" ry="5" fill="#f0b0c4" opacity=".75"/>
+      <ellipse cx="60" cy="26" rx="5" ry="4.5" fill="#f0b0c4" opacity=".7"/>
+      <!-- ears -->
+      <ellipse cx="35" cy="20" rx="6" ry="7" fill="#e8dce0"/>
+      <ellipse cx="35" cy="20" rx="3.5" ry="4.5" fill="#f0b0c4" opacity=".5"/>
+      <ellipse cx="65" cy="20" rx="6" ry="7" fill="#e8dce0"/>
+      <ellipse cx="65" cy="20" rx="3.5" ry="4.5" fill="#f0b0c4" opacity=".5"/>
+      <!-- eyes -->
+      <circle cx="44" cy="34" r="3.5" fill="#1a1a2e"/>
+      <circle cx="56" cy="34" r="3.5" fill="#1a1a2e"/>
+      <circle cx="45.2" cy="32.8" r="1.2" fill="#fff"/>
+      <circle cx="57.2" cy="32.8" r="1.2" fill="#fff"/>
+      <!-- nose -->
+      <ellipse cx="50" cy="41" rx="2" ry="1.3" fill="#c05070"/>
+      <!-- smile -->
+      <path d="M47,43 Q50,46 53,43" stroke="#c05070" stroke-width="1" fill="none"/>
+      <!-- collar -->
+      <path d="M36,52 Q50,49 64,52" stroke="#fff" stroke-width="2" fill="none" opacity=".6"/>
+    </svg>`
+  }
+];
+
+/* ═══════════════════════════════════════
+   XP & SKIN STATE  (localStorage for persistence)
+═══════════════════════════════════════ */
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem('eliState') || '{}');
+    return {
+      xp: s.xp || 0,
+      owned: s.owned || ['default'],
+      equipped: s.equipped || 'default'
+    };
+  } catch { return { xp: 0, owned: ['default'], equipped: 'default' }; }
+}
+function saveState(st) {
+  try { localStorage.setItem('eliState', JSON.stringify(st)); } catch {}
+}
+
+let STATE = loadState();
+
+function getActiveSkin() {
+  return SKINS.find(s => s.id === STATE.equipped) || SKINS[0];
+}
+
+/* ═══════════════════════════════════════
+   FOX SVG INJECTION  (with skin overlay)
+═══════════════════════════════════════ */
+function buildFoxSVG(isWave) {
+  const skin = getActiveSkin();
+  // Full character replacement (e.g. Tadé)
+  if (skin.isFullReplace) {
+    return isWave ? skin.fullWaveSVG() : skin.fullSVG();
+  }
+  const tplId = isWave ? 'fox-wave-tpl' : 'fox-tpl';
+  const raw = document.getElementById(tplId).innerHTML;
+  const overlay = isWave ? skin.waveOverlay() : skin.overlay();
+  return raw.replace('<g class="eli-skin-overlay"></g>', `<g class="eli-skin-overlay">${overlay}</g>`);
+}
+
+function injectAllFoxes() {
+  document.querySelectorAll('.eli-fox').forEach(el => { el.innerHTML = buildFoxSVG(false); });
+  const homeEliFox = document.getElementById('homeEliFox');
+  if (homeEliFox) homeEliFox.innerHTML = buildFoxSVG(true);
+
+  // toast fox
+  const toastSvg = document.getElementById('eliToast')?.querySelector('svg');
+  if (toastSvg) {
+    const skin = getActiveSkin();
+    if (skin.isFullReplace) {
+      // Replace entire toast svg with Tadé (parsed from string)
+      const tmp = document.createElement('div');
+      tmp.innerHTML = skin.fullSVG();
+      const newSvg = tmp.querySelector('svg');
+      if (newSvg) { newSvg.setAttribute('width','36'); newSvg.setAttribute('height','36'); toastSvg.replaceWith(newSvg); }
+    } else {
+      toastSvg.innerHTML = document.getElementById('fox-tpl').innerHTML
+        .replace(/^[\s\S]*?<svg[^>]*>/, '').replace('</svg>','')
+        .replace('<g class="eli-skin-overlay"></g>', `<g class="eli-skin-overlay">${skin.overlay()}</g>`);
+    }
+  }
+
+  // shop grid preview foxes
+  document.querySelectorAll('.shop-preview-fox').forEach(el => {
+    const skinId = el.dataset.skinId;
+    const skin = SKINS.find(s => s.id === skinId);
+    if (!skin) return;
+    if (skin.isFullReplace) {
+      el.innerHTML = skin.fullSVG();
+    } else {
+      const base = document.getElementById('fox-tpl').innerHTML;
+      el.innerHTML = base.replace('<g class="eli-skin-overlay"></g>', `<g class="eli-skin-overlay">${skin.overlay()}</g>`);
+    }
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderShop();
+  injectAllFoxes();
+  updateXPDisplay();
+});
+
+/* ═══════════════════════════════════════
+   XP SYSTEM
+═══════════════════════════════════════ */
+function awardXP(amount) {
+  STATE.xp += amount;
+  saveState(STATE);
+  updateXPDisplay();
+  // Flash the counter
+  const ctr = document.getElementById('xpCounter');
+  ctr.classList.remove('xp-pop');
+  void ctr.offsetWidth; // reflow
+  ctr.classList.add('xp-pop');
+  setTimeout(() => ctr.classList.remove('xp-pop'), 400);
+}
+
+function updateXPDisplay() {
+  document.getElementById('xpDisplay').textContent = STATE.xp + ' XP';
+  const shopXpBig = document.getElementById('shopXpBig');
+  if (shopXpBig) shopXpBig.textContent = STATE.xp + ' XP';
+}
+
+/* ═══════════════════════════════════════
+   SHOP RENDERING
+═══════════════════════════════════════ */
+function renderShop() {
+  const grid = document.getElementById('shopGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  SKINS.forEach(skin => {
+    const isOwned = STATE.owned.includes(skin.id);
+    const isEquipped = STATE.equipped === skin.id;
+    const canAfford = STATE.xp >= skin.cost;
+
+    const card = document.createElement('div');
+    card.className = 'skin-card' + (isEquipped ? ' equipped' : '') + (!isOwned ? ' locked' : '');
+
+    // Preview fox
+    card.innerHTML = `
+      <div class="skin-preview shop-preview-fox" data-skin-id="${skin.id}"></div>
+      <h3>${skin.name}</h3>
+      <div style="font-size:.78rem;color:#888;margin-bottom:.3rem;line-height:1.3">${skin.desc}</div>
+      <div class="skin-cost ${skin.cost===0?'free':''}">${skin.cost===0 ? 'Free' : skin.cost + ' XP'}</div>
+    `;
+
+    let btn;
+    if (isEquipped) {
+      btn = `<button class="skin-btn unequip" onclick="equipSkin('default')">Unequip</button>`;
+    } else if (isOwned) {
+      btn = `<button class="skin-btn equip" onclick="equipSkin('${skin.id}')">Equip</button>`;
+    } else if (canAfford) {
+      btn = `<button class="skin-btn buy" onclick="buySkin('${skin.id}')">Buy for ${skin.cost} XP</button>`;
+    } else {
+      btn = `<button class="skin-btn cant-afford" disabled>Need ${skin.cost - STATE.xp} more XP</button>`;
+    }
+    card.innerHTML += btn;
+    grid.appendChild(card);
+  });
+  // inject preview foxes
+  injectAllFoxes();
+}
+
+function buySkin(id) {
+  const skin = SKINS.find(s => s.id === id);
+  if (!skin || STATE.xp < skin.cost) return;
+  STATE.xp -= skin.cost;
+  STATE.owned.push(id);
+  saveState(STATE);
+  equipSkin(id);
+}
+
+function equipSkin(id) {
+  STATE.equipped = id;
+  saveState(STATE);
+  updateXPDisplay();
+  injectAllFoxes();
+  renderShop();
+}
+
+/* ═══════════════════════════════════════
+   PAGE NAV
+═══════════════════════════════════════ */
+let lastPage = 'env1';
+function sp(id, link) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (link) link.classList.add('active');
+  window.scrollTo(0, 0);
+  if (id !== 'quizpage' && id !== 'home' && id !== 'shoppage') lastPage = id;
+  if (id === 'shoppage') { updateXPDisplay(); renderShop(); }
+  return false;
+}
+function goBack() {
+  sp(lastPage, null);
+  const idx = { env1: 1, env2: 2, legislation: 3, personaldata: 4 };
+  if (idx[lastPage] !== undefined) document.querySelectorAll('nav a')[idx[lastPage]].classList.add('active');
+}
+
+/* ═══════════════════════════════════════
+   ELI VOICE  (gentle male English)
+═══════════════════════════════════════ */
+let _voices = [];
+function _loadVoices() { _voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : []; }
+if (window.speechSynthesis) { window.speechSynthesis.onvoiceschanged = _loadVoices; _loadVoices(); }
+
+function _pickVoice() {
+  if (!_voices.length) _loadVoices();
+  const MALE = ['Daniel','Gordon','Arthur','Oliver','James','Thomas','George','Peter','Rishi','Aaron','Alex','Fred'];
+  const FEMALE = ['Samantha','Victoria','Karen','Moira','Fiona','Serena','Susan','Tessa','Kate','Emily','Siri'];
+  for (const n of MALE) {
+    const v = _voices.find(v => v.name.includes(n) && (v.lang==='en-GB'||v.lang==='en-IE'));
+    if (v) return v;
+  }
+  for (const n of MALE) {
+    const v = _voices.find(v => v.name.includes(n) && v.lang.startsWith('en'));
+    if (v) return v;
+  }
+  const gbM = _voices.find(v => v.lang==='en-GB' && !FEMALE.some(fn=>v.name.includes(fn)));
+  if (gbM) return gbM;
+  const enM = _voices.find(v => v.lang.startsWith('en') && !FEMALE.some(fn=>v.name.includes(fn)));
+  if (enM) return enM;
+  return _voices.find(v => v.lang.startsWith('en')) || null;
+}
+
+let _toastTimer = null;
+function eliSpeak(text) {
+  const toast = document.getElementById('eliToast');
+  document.getElementById('toastMsg').textContent = '"' + text + '"';
+  toast.classList.add('show');
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(() => toast.classList.remove('show'), 5000);
+  if (!window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utt = new SpeechSynthesisUtterance(text);
+  const v = _pickVoice();
+  if (v) utt.voice = v;
+  utt.lang = v ? v.lang : 'en-GB';
+  utt.rate = 0.9;
+  utt.pitch = 0.85;
+  utt.volume = 1;
+  window.speechSynthesis.speak(utt);
+}
+
+function eliFeedback(correct) {
+  if (correct) {
+    eliSpeak("Brilliant!");
+    awardXP(20);
+  } else {
+    eliSpeak("Don't worry, we all learn at different speeds!");
+  }
+}
+
+/* ─────────────────────────────────────
+   ANIMAL MOVEMENT — JS-driven natural motion
+───────────────────────────────────── */
+const W = () => window.innerWidth;
+const H = () => window.innerHeight;
+const grassTop = () => H() * 0.49; // where grass starts (51% from top)
+
+// Each animal: x, y (px from left, px from grass-top upward), vx, vy, facing, bobPhase
+const animals = {
+  deer: {
+    el: null, x: 100, y: 0, vx: 0.8, vy: 0, facing: 1,
+    speed: 0.7, bobAmp: 2.5, bobFreq: 0.07, bobPhase: 0,
+    wanderTimer: 0, wanderInterval: 280, minBottom: 0, maxBottom: 40,
+    legPhase: 0
+  },
+  rabbit: {
+    el: null, x: 300, y: 10, vx: -1.1, vy: 0, facing: -1,
+    speed: 1.0, bobAmp: 4, bobFreq: 0.12, bobPhase: 1.5,
+    wanderTimer: 0, wanderInterval: 180, minBottom: 0, maxBottom: 30,
+    legPhase: 0, hopPhase: 0
+  },
+  bird: {
+    el: null, x: 50, y: 0, vx: 1.4, vy: 0, facing: 1,
+    speed: 1.3, bobAmp: 6, bobFreq: 0.05, bobPhase: 0,
+    wanderTimer: 0, wanderInterval: 120, minBottom: 60, maxBottom: 160,
+    wingPhase: 0
+  },
+  hedgehog: {
+    el: null, x: 500, y: 5, vx: 0.45, vy: 0, facing: 1,
+    speed: 0.45, bobAmp: 1.5, bobFreq: 0.06, bobPhase: 0.8,
+    wanderTimer: 0, wanderInterval: 340, minBottom: 0, maxBottom: 20,
+    legPhase: 0
+  },
+  squirrel: {
+    el: null, x: 700, y: 8, vx: -1.3, vy: 0, facing: -1,
+    speed: 1.2, bobAmp: 3, bobFreq: 0.1, bobPhase: 2.2,
+    wanderTimer: 0, wanderInterval: 150, minBottom: 0, maxBottom: 35,
+    legPhase: 0, hopPhase: 0
+  }
+};
+
+function initAnimals() {
+  animals.deer.el      = document.getElementById('deer');
+  animals.rabbit.el    = document.getElementById('rabbit');
+  animals.bird.el      = document.getElementById('bird');
+  animals.hedgehog.el  = document.getElementById('hedgehog');
+  animals.squirrel.el  = document.getElementById('squirrel');
+  animals.deer.x      = Math.random() * W() * 0.5;
+  animals.rabbit.x    = Math.random() * W() * 0.5 + W() * 0.3;
+  animals.bird.x      = Math.random() * W() * 0.4;
+  animals.hedgehog.x  = Math.random() * W() * 0.6 + 200;
+  animals.squirrel.x  = Math.random() * W() * 0.4 + 400;
+  animateAnimals();
+}
+
+function animateAnimals() {
+  const t = performance.now() * 0.001;
+  const screenW = W();
+
+  for (const [key, a] of Object.entries(animals)) {
+    if (!a.el) continue;
+
+    // Wander: randomly change direction
+    a.wanderTimer++;
+    if (a.wanderTimer > a.wanderInterval) {
+      a.wanderTimer = 0;
+      a.wanderInterval = 100 + Math.random() * 300;
+      // Chance to change horizontal direction
+      if (Math.random() < 0.35) a.vx = -a.vx;
+      // Slight vertical drift within grass
+      const dy = (Math.random() - 0.5) * 0.6;
+      a.vy = dy;
+    }
+
+    // Move
+    a.x += a.vx;
+    a.y += a.vy;
+
+    // Clamp vertical (y = distance above grass baseline)
+    a.y = Math.max(a.minBottom, Math.min(a.maxBottom, a.y));
+
+    // Wrap horizontal
+    const elW = a.el.offsetWidth || 52;
+    if (a.x > screenW + 80) {
+      a.x = -80;
+    } else if (a.x < -80) {
+      a.x = screenW + 80;
+    }
+
+    // facing direction
+    a.facing = a.vx >= 0 ? 1 : -1;
+
+    // Bob (vertical oscillation for walking feel)
+    const bob = Math.sin(t * a.bobFreq * 60 + a.bobPhase) * a.bobAmp;
+
+    // Convert y to CSS bottom (% of animal-layer height)
+    const layerH = H() * 0.52;
+    const bottomPct = ((a.y + 24 + bob) / layerH * 100);
+
+    a.el.style.left   = a.x + 'px';
+    a.el.style.bottom = Math.max(0, bottomPct) + '%';
+    a.el.style.transform = `scaleX(${a.facing})`;
+
+    // Leg/wing animation
+    if (key === 'deer' || key === 'hedgehog') {
+      const legOff = Math.sin(t * (key === 'hedgehog' ? 10 : 8)) * (key === 'hedgehog' ? 3 : 5);
+      const legsEl = document.getElementById(key === 'hedgehog' ? 'hedgehogLegs' : 'deerLegs');
+      if (legsEl) {
+        legsEl.querySelectorAll('rect,ellipse').forEach((r, i) => {
+          const phase = i % 2 === 0 ? legOff : -legOff;
+          r.setAttribute('transform', `translate(0,${phase})`);
+        });
+      }
+    }
+    if (key === 'rabbit' || key === 'squirrel') {
+      // Hop: occasional quick Y bounce
+      a.hopPhase = (a.hopPhase || 0) + (key === 'squirrel' ? 0.14 : 0.12);
+      const hop = Math.abs(Math.sin(a.hopPhase)) * (key === 'squirrel' ? 10 : 8);
+      a.el.style.bottom = Math.max(0, bottomPct + hop / layerH * 100) + '%';
+    }
+    if (key === 'bird') {
+      // Flap wings
+      const flap = Math.sin(t * 12) > 0 ? 'M14,8 Q8,0 2,4 Q8,8 14,8 Q20,0 26,4 Q20,8 14,8Z'
+                                         : 'M14,8 Q8,4 2,8 Q8,8 14,8 Q20,4 26,8 Q20,8 14,8Z';
+      const bw = document.getElementById('birdWings');
+      if (bw) bw.setAttribute('d', flap);
+    }
+  }
+
+  requestAnimationFrame(animateAnimals);
+}
+
+window.addEventListener('load', initAnimals);
+
+/* ─────────────────────────────────────
+   QUESTION BANK
+───────────────────────────────────── */
+const QB = {
+  env1: {
+    mcq: [
+      {q:"Approximately how many tons of e-waste are produced each year?",opts:["5 million","50 million","500 million","5 billion"],ans:1},
+      {q:"What percentage of e-waste is currently recycled?",opts:["20%","50%","70%","90%"],ans:0},
+      {q:"What percentage of energy does manufacture and disposal account for?",opts:["30%","50%","70%","90%"],ans:2},
+      {q:"Which is a toxic substance found in illegally dumped e-waste?",opts:["Calcium","Lead","Sodium","Iron"],ans:1},
+      {q:"What does WEEE stand for?",opts:["Waste Electrical and Electronic Equipment","Waste Energy and Environmental Emissions","World Electrical and Electronic Equipment","Waste Electrical and Environmental Equipment"],ans:0},
+      {q:"Which raw material used in devices is non-renewable?",opts:["Wood","Copper","Cotton","Glass"],ans:1},
+      {q:"What is a by-product of manufacturing that pollutes water?",opts:["Clean water","Oxygen","Polluted waste water","Carbon dioxide"],ans:2},
+      {q:"Which technology reduces fuel consumption through efficient routing?",opts:["Social media","Route planners","Gaming apps","Email"],ans:1},
+    ],
+    fill: [
+      {q:"___ million tons of e-waste are produced each year.",blank:"50",before:"",after:" million tons of e-waste are produced each year."},
+      {q:"Only around ___% of e-waste is recycled.",blank:"20",before:"Only around ",after:"% of e-waste is recycled."},
+      {q:"Manufacture and disposal accounts for approximately ___% of energy use.",blank:"70",before:"Manufacture and disposal accounts for approximately ",after:"% of energy use."},
+      {q:"The ___ regulations set targets for collection, recycling and recovery of computing technology.",blank:"WEEE",before:"The ",after:" regulations set targets for collection, recycling and recovery."},
+      {q:"Mining damages ___ habitats.",blank:"wildlife",before:"Mining damages ",after:" habitats."},
+    ],
+    writing: [
+      {q:"Explain two environmental problems caused by disposal of digital devices.",ans:"E-waste is often illegally dumped in landfill where toxic substances like lead, mercury and cobalt contaminate land and water. Many components cannot be recycled, meaning millions of tonnes end up in developing countries."},
+      {q:"Describe how responsible recycling can help the environment.",ans:"Responsible recycling reduces chemical leakage and fires in landfills, enables recovery of valuable metals, reduces the need for mining, and reduces harmful toxins released into the air."},
+      {q:"Give two reasons why manufacturing digital devices harms the environment.",ans:"The manufacturing process uses non-renewable fossil fuels, contributing to global warming. It also produces polluted waste water as a by-product."},
+      {q:"State two uses of energy in data centres.",ans:"Data centres use energy for online data storage and for the functioning of equipment such as servers and cooling systems."},
+    ],
+    exam: [
+      {
+        q:"Describe what manufacturers of digital devices must do to comply with WEEE Regulations.",
+        marks:2,
+        ans:"Manufacturers must operate a recycling programme to recover recyclable materials and dispose of dangerous substances safely. (1 mark for recycling programme, 1 mark for safe disposal of dangerous substances.)"
+      },
+      {
+        q:"Data centres use around 200 terawatt hours (TWh) of electricity each year.\n\nState two reasons data centres need such vast amounts of energy.",
+        marks:2,
+        ans:"Any two from: (1) Storing vast amounts of data. (2) Running global telecommunications networks. (3) Powering the devices/servers. (4) Cooling systems for servers."
+      },
+      {
+        q:"Give two environmental impacts of mining raw materials for digital devices.",
+        marks:2,
+        ans:"(1) Mining scars the landscape with waste. (2) Mining damages wildlife habitats. (Accept also: non-renewable resources are used up.)"
+      },
+      {
+        q:"Explain how responsible recycling of e-waste can benefit the environment. Give three benefits.",
+        marks:3,
+        ans:"(1) Reduces potential for chemical leakage and fires in landfills. (2) Enables recovery of valuable metals, reducing the need for mining. (3) Reduces harmful toxins released into the air. (4) Enables recycling of plastic cases which would otherwise decompose into toxic particles."
+      },
+    ]
+  },
+  env2: {
+    mcq: [
+      {q:"On average, how often do users replace their mobile phone?",opts:["Every year","Every 3 years","Every 5 years","Every 10 years"],ans:1},
+      {q:"Which is a responsible ownership practice?",opts:["Buying the latest model annually","Donating unwanted devices to charity","Throwing old devices in general waste","Leaving devices on charge overnight"],ans:1},
+      {q:"How can digital technology reduce fuel consumption in cities?",opts:["Faster cars","Intelligent traffic control","More traffic lights","Building more roads"],ans:1},
+      {q:"Why do manufacturers use embedded batteries?",opts:["Lighter devices","Make repair difficult","Improve battery life","Reduce cost"],ans:1},
+      {q:"Which reduces energy use?",opts:["Keeping Bluetooth always on","Closing background apps","Maximum screen brightness","Wi-Fi always searching"],ans:1},
+      {q:"What is 'smart lighting'?",opts:["Colour-changing lights","Lights that switch off when not needed","Internet-connected lights","Lights that dim at night"],ans:1},
+      {q:"One consequence of the short replacement cycle?",opts:["Cheaper devices","More e-waste","Longer battery life","More secure data"],ans:1},
+    ],
+    fill: [
+      {q:"The average user replaces a mobile phone roughly every ___ years.",blank:"three",before:"The average user replaces a mobile phone roughly every ",after:" years."},
+      {q:"___ traffic control systems reduce fuel consumption.",blank:"Intelligent",before:"",after:" traffic control systems reduce fuel consumption."},
+      {q:"Keeping devices for longer is an example of ___ ownership.",blank:"responsible",before:"Keeping devices for longer is an example of ",after:" ownership."},
+      {q:"Data centres should use ___ energy.",blank:"renewable",before:"Data centres should use ",after:" energy."},
+      {q:"The short replacement cycle adds to the problem of ___.",blank:"e-waste",before:"The short replacement cycle adds to the problem of ",after:"."},
+    ],
+    writing: [
+      {q:"Explain why the short replacement cycle is a problem for the environment.",ans:"The short replacement cycle means more devices are thrown away as e-waste and more must be manufactured, using non-renewable resources and fossil fuels, increasing pollution."},
+      {q:"Give three ways a user can reduce energy consumption of their devices.",ans:"Adjust energy settings such as screen brightness and sleep mode. Switch off Bluetooth, Wi-Fi and GPS when not in use. Close dormant background applications."},
+      {q:"Describe one positive impact digital technology has had on the environment.",ans:"Using the internet to work from home reduces greenhouse gas emissions because there is less traffic on the road."},
+      {q:"Explain two ways manufacturers make repair of devices difficult.",ans:"Manufacturers glue and solder components so they are hard to repair. They also inflate the price of spare parts to make repairs expensive."},
+    ],
+    exam: [
+      {
+        q:"Explain one positive impact that the use of digital technology can have on the environment.",
+        marks:2,
+        ans:"Using the internet to work from home reduces greenhouse gas emissions because there is less traffic on the road. (1 mark for identifying working from home / smart technology, 1 mark for explaining why it reduces emissions.)"
+      },
+      {
+        q:"The world's data centres consume huge amounts of energy.\n\nDescribe two ways in which the environmental impact of data centres can be reduced.",
+        marks:4,
+        ans:"(1) Locate data centres in areas where they can use renewable energy — this reduces reliance on fossil fuels. (2) Improve energy efficiency of servers and cooling systems — this reduces the total electricity consumed. (2 marks per point: 1 for the method, 1 for the explanation.)"
+      },
+      {
+        q:"Give two consequences of the short replacement cycle for the environment.",
+        marks:2,
+        ans:"(1) It adds to the problem of e-waste because redundant devices are thrown away. (2) More devices must be manufactured, with all the associated environmental costs (energy use, mining, pollution)."
+      },
+      {
+        q:"Describe three things a person can do to reduce the energy consumption of their digital devices.",
+        marks:3,
+        ans:"Any three from: Adjust energy settings (screen brightness/sleep mode). Switch off Bluetooth, Wi-Fi, GPS when not in use. Close dormant background apps. Disconnect peripherals. Choose high energy-efficiency devices."
+      },
+    ]
+  },
+  legislation: {
+    mcq: [
+      {q:"What does DPA stand for?",opts:["Digital Protection Agency","Data Privacy Act","Data Protection Act","Digital Privacy Agreement"],ans:2},
+      {q:"Which principle states you must only collect as much data as necessary?",opts:["Accuracy","Data Minimisation","Storage Limitation","Purpose Limitation"],ans:1},
+      {q:"What is a 'data subject'?",opts:["A company that stores data","A person whose data is stored","A database administrator","A type of data file"],ans:1},
+      {q:"Which act prosecutes cybercriminals in the UK?",opts:["Data Protection Act","GDPR","Computer Misuse Act","Privacy Act"],ans:2},
+      {q:"What is a cookie?",opts:["A type of malware","A small text file downloaded when visiting a website","A type of password","A tracking device"],ans:1},
+      {q:"Which regulations govern cookies?",opts:["Data Protection Act 2018","Computer Misuse Act 1990","Privacy and Electronic Communications Regulations 2003","WEEE Regulations"],ans:2},
+      {q:"What year was the Computer Misuse Act introduced?",opts:["1984","1990","1998","2003"],ans:1},
+      {q:"Which DPA principle covers not keeping data longer than necessary?",opts:["Accuracy","Security","Storage Limitation","Accountability"],ans:2},
+    ],
+    fill: [
+      {q:"The Data Protection Act was introduced in ___.",blank:"2018",before:"The Data Protection Act was introduced in ",after:"."},
+      {q:"A ___ is a small text file downloaded onto a user's computer when they visit a website.",blank:"cookie",before:"A ",after:" is a small text file downloaded onto a user's computer when they visit a website."},
+      {q:"The Computer Misuse Act was introduced in ___.",blank:"1990",before:"The Computer Misuse Act was introduced in ",after:"."},
+      {q:"Anyone whose data is stored is known as a data ___.",blank:"subject",before:"Anyone whose data is stored is known as a data ",after:"."},
+      {q:"Organisations must only use data for the purpose for which it was ___, according to Purpose Limitation.",blank:"collected",before:"Organisations must only use data for the purpose for which it was ",after:", according to Purpose Limitation."},
+    ],
+    writing: [
+      {q:"State three rights a data subject has under the DPA 2018.",ans:"A data subject has the right to access their data, have inaccurate data corrected, and withdraw consent at any time."},
+      {q:"Explain the three offences under the Computer Misuse Act 1990.",ans:"(1) Unauthorised access to computer material, e.g. logging into someone else's account. (2) Unauthorised access with intent to commit further offences, e.g. stealing credit card details. (3) Unauthorised access with intent to impair or destroy data, e.g. planting a virus."},
+      {q:"Explain why websites that use cookies must ask for user consent.",ans:"Under the Privacy and Electronic Communications Regulations 2003, users have the right to know cookies are being used and to opt out of data collection."},
+      {q:"Describe two DPA principles organisations must follow.",ans:"Purpose Limitation: only use data for the purpose it was collected for. Storage Limitation: do not keep data for longer than is necessary."},
+    ],
+    exam: [
+      {
+        q:"An online store uses cookies on its website.\n\nExplain one benefit to customers of consenting to the website's use of cookies.",
+        marks:2,
+        ans:"It saves time, because it enables the website to store customer preferences, delivery details, etc. so that the customer only has to supply this information once. (1 mark for identifying a benefit, 1 mark for the explanation.)"
+      },
+      {
+        q:"The Computer Misuse Act has been updated several times since it first became law in 1990.\n\nGive one reason why updates have been necessary.",
+        marks:1,
+        ans:"New types of cybercrime have emerged that were not covered by the original act (e.g. ransomware, phishing, denial-of-service attacks)."
+      },
+      {
+        q:"Describe what manufacturers of digital devices must do to comply with WEEE Regulations.",
+        marks:2,
+        ans:"Manufacturers must operate a recycling programme to recover recyclable materials and dispose of dangerous substances safely."
+      },
+      {
+        q:"State three principles of the Data Protection Act 2018 that organisations must follow.",
+        marks:3,
+        ans:"Any three from: Lawfulness, fairness and transparency / Purpose limitation / Data minimisation / Accuracy / Storage limitation / Security / Accountability. (1 mark each.)"
+      },
+      {
+        q:"Identify and describe all three offences covered by the Computer Misuse Act 1990.",
+        marks:6,
+        ans:"(1) Unauthorised access to computer material — e.g. logging into another person's computer without permission. (2) Unauthorised access with intent to commit further offences — e.g. stealing credit card details to commit fraud. (3) Unauthorised access with intent to impair or damage/destroy data — e.g. planting a virus or installing malware. (2 marks per offence: 1 for naming, 1 for describing.)"
+      },
+    ]
+  },
+  personaldata: {
+    mcq: [
+      {q:"What is a digital footprint?",opts:["A type of computer virus","The trail of personal data left behind when using the internet","A method of encrypting data","A type of cookie"],ans:1},
+      {q:"Which is an example of personal data?",opts:["Today's weather","A person's fingerprints","A company's annual report","A news article"],ans:1},
+      {q:"Which is a BENEFIT of collecting personal data?",opts:["Data breaches","Discrimination","Personalisation","Civil liberties issues"],ans:2},
+      {q:"Who owns medical records in the UK?",opts:["The patient","The doctor","The National Health Service","The government"],ans:2},
+      {q:"What tracks mobile phone users' movements?",opts:["GPS satellites only","Phone masts","Social media","Internet cookies"],ans:1},
+      {q:"Which is a DRAWBACK of collecting personal data?",opts:["Convenience","Personalisation","Security breaches","Faster shopping"],ans:2},
+      {q:"What does the DPA 2018 regulate?",opts:["Copyright law","The collection and use of personal data","Internet speeds","Social media content"],ans:1},
+    ],
+    fill: [
+      {q:"A ___ footprint is the trail of personal data left behind when someone uses the internet.",blank:"digital",before:"A ",after:" footprint is the trail of personal data left behind when someone uses the internet."},
+      {q:"The Data Protection Act ___ has strict rules about the collection and use of personal data.",blank:"2018",before:"The Data Protection Act ",after:" has strict rules about the collection and use of personal data."},
+      {q:"Medical records in the UK belong to the ___.",blank:"NHS",before:"Medical records in the UK belong to the ",after:"."},
+      {q:"___ of personal data means offers can be tailored to an individual's preferences.",blank:"Personalisation",before:"",after:" of personal data means offers can be tailored to an individual's preferences."},
+      {q:"Data ___ occur frequently and can lead to personal data falling into the wrong hands.",blank:"breaches",before:"Data ",after:" occur frequently and can lead to personal data falling into the wrong hands."},
+    ],
+    writing: [
+      {q:"Explain two reasons a person may be concerned about the privacy of their personal data. (4 marks)",ans:"They may be concerned that their data is not stored securely, meaning it could be stolen by cybercriminals. They may also be concerned that their data will be sold on and used for targeted advertising without their consent."},
+      {q:"Describe what a digital footprint is and give two examples of how it is created.",ans:"A digital footprint is the trail of personal data left behind each time someone uses the internet. It is created when someone visits websites, sends emails, or makes purchases online using a bank card."},
+      {q:"Explain one ethical issue linked to the ownership of personal data.",ans:"When someone posts a photo on social media, they retain the IP, but the company has the right to use the photo however it wishes, raising concerns about who truly controls personal content."},
+      {q:"State one benefit and one drawback of the collection of personal data.",ans:"Benefit: personalisation — offers can be tailored to an individual's preferences and location. Drawback: security — data breaches occur frequently and if personal data falls into the wrong hands it might be misused."},
+    ],
+    exam: [
+      {
+        q:"Explain two reasons a person may be concerned about the privacy of their personal data.",
+        marks:4,
+        ans:"(1) They may be concerned that their data may not be stored securely, which means it could be stolen and used by cybercriminals. (2) They may be concerned that they will be targeted with unwanted advertisements because their data has been sold on without their consent. (2 marks per point: 1 for reason, 1 for explanation.)"
+      },
+      {
+        q:"Explain one benefit to society of collecting and analysing people's personal data on a large scale.",
+        marks:3,
+        ans:"Health services can analyse data to identify trends in illness across the population, enabling them to allocate resources more effectively and improve public health outcomes. (1 mark for identifying the benefit, 2 marks for a full explanation.)"
+      },
+      {
+        q:"Describe what a digital footprint is and give two ways it is created.",
+        marks:3,
+        ans:"A digital footprint is the trail of personal data left behind each time someone uses the internet (1 mark). Examples: visiting websites / sending emails / posting on social media / using a bank card / using GPS/maps (1 mark each, up to 2)."
+      },
+      {
+        q:"State two ethical issues linked to the ownership of personal data.",
+        marks:2,
+        ans:"(1) When someone posts a photo on social media, the company has the right to use it however it wishes. (2) Medical records belong to the NHS, not the patient — patients only have the right to view them."
+      },
+    ]
+  },
+  threats1:{
+    mcq:[
+      {q:"What is malware?",opts:["Hardware that damages devices","General term for malicious software","A type of firewall","A backup system"],ans:1},
+      {q:"What does a keylogger do?",opts:["Blocks viruses","Records keystrokes to steal passwords","Backs up data","Encrypts files"],ans:1},
+      {q:"What is ransomware?",opts:["Software that speeds up computers","Malware that encrypts files until a ransom is paid","A type of antivirus","A keylogger"],ans:1},
+      {q:"What is a DDoS attack?",opts:["Deleting data from a hard drive","Flooding a network with traffic to crash it","Installing a keylogger","Phishing via email"],ans:1},
+      {q:"What is a black-hat hacker?",opts:["A hacker who helps organisations","A cybercriminal who causes harm","A software developer","A network administrator"],ans:1},
+      {q:"How does a worm differ from a virus?",opts:["A worm needs a host program","A worm spreads independently without needing a host","A worm only affects mobile devices","A worm is not malware"],ans:1},
+      {q:"What is a Trojan?",opts:["A virus that deletes files","Malware disguised as legitimate software","A type of firewall","A backup tool"],ans:1},
+      {q:"What does a botnet use to carry out attacks?",opts:["Encrypted files","Hijacked IoT devices as zombie devices","Password crackers","Firewalls"],ans:1},
+    ],
+    fill:[
+      {q:"___ is a general term for malicious software.",blank:"Malware",before:"",after:" is a general term for malicious software."},
+      {q:"A ___ secretly records keystrokes to steal passwords.",blank:"keylogger",before:"A ",after:" secretly records keystrokes to steal passwords."},
+      {q:"A DDoS attack floods a network with traffic causing it to ___.",blank:"crash",before:"A DDoS attack floods a network with traffic causing it to ",after:"."},
+      {q:"A ___ masquerades as legitimate software.",blank:"Trojan",before:"A ",after:" masquerades as legitimate software."},
+      {q:"___ hackers help organisations strengthen their defences.",blank:"White-hat",before:"",after:" hackers help organisations strengthen their defences."},
+    ],
+    writing:[
+      {q:"Describe how a virus spreads between computers.",ans:"A virus inserts itself into a program and lies hidden. Once the host program is run, the virus activates, makes copies of itself and attaches them to other programs. These infected programs are then passed on via email, messaging and social media."},
+      {q:"Explain what ransomware is and how it affects victims.",ans:"Ransomware is delivered by a Trojan. It encrypts the files on the victim's computer so they cannot access them. The victim must pay a ransom to receive the key needed to decrypt their files."},
+      {q:"State three types of disruption a malware attack can cause.",ans:"(1) Cause the computer to run slowly or crash. (2) Damage or delete data stored on the hard drive. (3) Give the hacker backdoor access to harvest sensitive data or hijack a webcam."},
+      {q:"Explain why IoT devices are particularly vulnerable to being recruited into a botnet.",ans:"Many IoT devices such as security cameras and baby monitors are despatched from the factory with a default password set. If the user does not change the password, a hacker can gain access using a simple script and recruit the device into a botnet."},
+    ],
+    exam:[
+      {q:"The growing use of smart devices in the home is providing opportunities for hackers to launch cyberattacks.\n\nExplain one reason why this is the case.",marks:3,ans:"Many Internet of Things devices are despatched from the factory with a default password set. If the purchaser does not change the password, a hacker can gain access to the device using a simple script and use it to carry out attacks."},
+      {q:"State three types of disruption a malware attack can cause.",marks:3,ans:"Any three from: (1) Cause the computer to run slowly or crash. (2) Damage/delete data on the hard drive. (3) Give backdoor access to harvest data. (4) Enable ransomware to encrypt files. (5) Hijack a webcam. (1 mark each.)"},
+    ]
+  },
+  threats2:{
+    mcq:[
+      {q:"What is a zero-day vulnerability?",opts:["A vulnerability that has been patched","A newly discovered vulnerability with no patch yet","A type of firewall rule","A default password"],ans:1},
+      {q:"What is port scanning used for?",opts:["Backing up data","Identifying which services are running to find attack targets","Encrypting data","Updating software"],ans:1},
+      {q:"Why must anti-malware be kept up to date?",opts:["To speed up the computer","So it can detect new malware signatures","To improve encryption","To block firewalls"],ans:1},
+      {q:"What is a security hole?",opts:["A gap in a firewall","A hardware, software or configuration fault that makes attack easier","An unencrypted file","A weak password"],ans:1},
+      {q:"What technique do hackers use to find open ports?",opts:["Phishing","Port scanning","Baiting","Shoulder surfing"],ans:1},
+      {q:"What are malware signatures?",opts:["Passwords used by hackers","Patterns in known malware files used for detection","Encrypted keys","Types of firewall rules"],ans:1},
+    ],
+    fill:[
+      {q:"A ___ vulnerability is one that is newly discovered and has no patch yet.",blank:"zero-day",before:"A ",after:" vulnerability is one that is newly discovered and has no patch yet."},
+      {q:"Hackers use ___ to find which services are running on a computer.",blank:"port scanning",before:"Hackers use ",after:" to find which services are running on a computer."},
+      {q:"Anti-malware works by matching files against known malware ___.",blank:"signatures",before:"Anti-malware works by matching files against known malware ",after:"."},
+      {q:"Hardware devices often ship with factory-set ___ passwords.",blank:"default admin",before:"Hardware devices often ship with factory-set ",after:" passwords."},
+      {q:"A technical vulnerability is also known as a security ___.",blank:"hole",before:"A technical vulnerability is also known as a security ",after:"."},
+    ],
+    writing:[
+      {q:"Alex has set the operating system on his laptop to automatically download and install updates. Explain why this is good practice.",ans:"Software producers periodically issue updates (patches) to address security flaws. By choosing to install these automatically, Alex will be certain that his level of protection remains up to date, minimising the risk of his laptop being infected through a known vulnerability."},
+      {q:"Explain what a zero-day attack is.",ans:"A zero-day vulnerability is one that has been newly discovered and for which no patch has yet been produced. Once it becomes known, hackers will try to exploit it by launching a zero-day attack before the software producer can fix it."},
+      {q:"Describe two technical vulnerabilities that hackers can exploit.",ans:"(1) Unpatched software — hackers share known vulnerabilities and target them before a fix is released. (2) Default admin passwords — routers and servers are shipped with default passwords that hackers can look up and use to gain access."},
+    ],
+    exam:[
+      {q:"An organisation has set up a WAN linking its sites throughout the country.\n\nExplain two measures it can take to protect its network and data from attack.",marks:4,ans:"(1) Install a firewall — monitors incoming and outgoing traffic and blocks suspicious activity. (2) Use encryption — converts data into a scrambled format so that even if intercepted, it cannot be read without the key. (2 marks per measure: 1 for naming, 1 for explaining.)"},
+      {q:"Describe what a zero-day vulnerability is and explain why it is particularly dangerous.",marks:3,ans:"A zero-day vulnerability is a newly discovered flaw in software for which no patch has yet been produced (1 mark). It is dangerous because hackers can exploit it immediately (1 mark) before the software producer has had time to develop and distribute a fix (1 mark)."},
+    ]
+  },
+  threats3:{
+    mcq:[
+      {q:"What is phishing?",opts:["Infecting a USB stick with malware","Sending fake emails to trick victims into revealing information","Pretending to be an engineer","Looking over someone's shoulder"],ans:1},
+      {q:"What is shoulder surfing?",opts:["Sending spam emails","Watching someone to note their password or PIN","Offering free software downloads","Creating a fake emergency"],ans:1},
+      {q:"What is baiting?",opts:["Sending phishing emails","Offering free downloads or infected USB sticks bundled with malware","Pretending to be from a trusted organisation","Recording keystrokes"],ans:1},
+      {q:"What is pretexting (blagging)?",opts:["Recording a victim's keystrokes","Hacker creates a fake emergency to panic victim into revealing information","Offering free downloads with malware","Watching someone type their PIN"],ans:1},
+      {q:"What is quid pro quo?",opts:["Victim offers login details in exchange for a service","Sending bulk phishing emails","Looking over someone's shoulder","Leaving infected USB sticks around"],ans:0},
+      {q:"What does social engineering exploit?",opts:["Software vulnerabilities","Human nature","Hardware faults","Open network ports"],ans:1},
+    ],
+    fill:[
+      {q:"___ relies on people being tricked into behaving foolishly or making mistakes.",blank:"Social engineering",before:"",after:" relies on people being tricked into behaving foolishly or making mistakes."},
+      {q:"In a phishing attack, victims are directed to a fake website to enter their ___ details.",blank:"login",before:"In a phishing attack, victims are directed to a fake website to enter their ",after:" details."},
+      {q:"___ involves a hacker pretending to be from a trusted organisation and creating a fake emergency.",blank:"Pretexting",before:"",after:" involves a hacker pretending to be from a trusted organisation and creating a fake emergency."},
+      {q:"In baiting, free downloads come bundled with ___.",blank:"malware",before:"In baiting, free downloads come bundled with ",after:"."},
+      {q:"In ___, victims provide login details in exchange for a service.",blank:"quid pro quo",before:"In ",after:", victims provide login details in exchange for a service."},
+    ],
+    writing:[
+      {q:"Sienna receives a security notification saying it is from her bank asking her to click a link to change her password. List three reasons why Sienna might be suspicious.",ans:"(1) The notification is poorly written with spelling mistakes. (2) She is asked to click on a link. (3) It says the situation is urgent and requires an immediate response. (Also: suspicious attachment / email address doesn't look genuine / uses generic greeting like 'Dear Customer'.)"},
+      {q:"Explain how baiting works and give two examples.",ans:"In baiting, victims are offered something free that comes bundled with malware. Example 1: A victim downloads a free music file or movie preview that is infected with malware. Example 2: A hacker leaves USB sticks infected with malware for victims to find — if they plug one in, their computer becomes infected."},
+      {q:"Explain why an Acceptable Use Policy (AUP) helps to reduce the risk of social engineering.",ans:"An AUP makes users aware of what constitutes appropriate and inappropriate behaviour. Users are less likely to fall for social engineering attacks because they know not to click suspicious links, open unknown attachments, or give out confidential information."},
+    ],
+    exam:[
+      {q:"Sienna receives a security notification that says it is from her bank. It asks her to click on a link to change her password.\n\nList three reasons why Sienna might be suspicious.",marks:3,ans:"Any three from: (1) The notification is poorly written with spelling mistakes. (2) She is asked to click on a link. (3) It says the situation is urgent. (4) There is a suspicious attachment. (5) The email address does not look genuine. (6) It uses a generic greeting such as 'Dear Customer'. (1 mark each.)"},
+      {q:"Explain what is meant by 'baiting' as a social engineering technique.",marks:2,ans:"Victims are offered something free such as a music download or movie preview (1 mark) that comes bundled with harmful malware which infects the victim's computer (1 mark)."},
+    ]
+  },
+  protect1:{
+    mcq:[
+      {q:"What is a firewall?",opts:["Software that backs up data","A barrier between internal network and internet that monitors traffic","A type of encryption","An anti-malware tool"],ans:1},
+      {q:"What does encryption protect?",opts:["Against theft of devices","The confidentiality of data","Against power cuts","The speed of data transfer"],ans:1},
+      {q:"What is the difference between symmetric and asymmetric encryption?",opts:["Symmetric uses two keys; asymmetric uses one","Symmetric uses the same key to encrypt and decrypt; asymmetric uses different keys","Symmetric is more secure","Asymmetric uses the same key"],ans:1},
+      {q:"What does static heuristic analysis do?",opts:["Runs suspicious files in a sandbox","Compares source code of suspicious file with known malware","Monitors network traffic","Backs up data"],ans:1},
+      {q:"What is defence-in-depth?",opts:["Using one very strong defence mechanism","Using a combination of defence mechanisms so attackers meet multiple obstacles","Encrypting all data","Installing the latest patches"],ans:1},
+      {q:"What does dynamic heuristic analysis do?",opts:["Compares code with known malware signatures","Runs suspicious file in a virtual machine and examines each command","Blocks network ports","Updates the signature database"],ans:1},
+      {q:"What does a firewall use to decide what traffic to allow?",opts:["Malware signatures","Pre-defined rules","Encryption keys","Backup schedules"],ans:1},
+    ],
+    fill:[
+      {q:"A firewall monitors ___ and outgoing traffic.",blank:"incoming",before:"A firewall monitors ",after:" and outgoing traffic."},
+      {q:"Encryption converts data into a scrambled format to protect its ___.",blank:"confidentiality",before:"Encryption converts data into a scrambled format to protect its ",after:"."},
+      {q:"___ encryption uses the same key to both encrypt and decrypt data.",blank:"Symmetric",before:"",after:" encryption uses the same key to both encrypt and decrypt data."},
+      {q:"___ analysis runs a suspicious file inside a virtual machine to test its behaviour.",blank:"Dynamic heuristic",before:"",after:" analysis runs a suspicious file inside a virtual machine to test its behaviour."},
+      {q:"Anti-malware software compares files with a library of known malware ___.",blank:"signatures",before:"Anti-malware software compares files with a library of known malware ",after:"."},
+    ],
+    writing:[
+      {q:"Describe one reason asymmetric encryption is more secure than symmetric encryption.",ans:"Symmetric encryption uses one key which is shared by both the sender and recipient. There is a chance that the key could be intercepted in transit. In asymmetric encryption, a private key known only to the recipient is used to decrypt the data, meaning there is less possibility of it being stolen."},
+      {q:"An organisation has set up a WAN. Explain two measures it can take to protect its network and data.",ans:"(1) Install a firewall — it monitors incoming and outgoing traffic using pre-defined rules and blocks suspicious activity. (2) Use encryption — converts data into a scrambled format so even if intercepted it cannot be read without the key."},
+      {q:"Explain how anti-malware software detects threats using heuristic analysis.",ans:"Static heuristic analysis compares the source code of a suspicious file with that of known malware — if enough code matches, it is identified as malware. Dynamic heuristic analysis isolates the file in a virtual machine (sandbox) and examines each command as it runs to identify suspicious behaviour."},
+    ],
+    exam:[
+      {q:"Describe one reason asymmetric encryption is more secure than symmetric encryption.",marks:4,ans:"Symmetric encryption uses one key which is shared by both the sender and recipient. There is a chance that the key could be intercepted in transit. In asymmetric encryption, a private key known only to the recipient is used to decrypt the data. This means there is less possibility of it being stolen."},
+      {q:"An organisation has set up a WAN linking its sites throughout the country.\n\nExplain two measures it can take to protect its network and data from attack.",marks:4,ans:"(1) Firewall — acts as a barrier between the internal network and the internet, monitoring traffic using pre-defined rules to block suspicious activity. (2) Encryption — converts data into a scrambled format; only someone with the key can read it, protecting confidentiality. (2 marks per measure.)"},
+    ]
+  },
+  protect2:{
+    mcq:[
+      {q:"What is a full backup?",opts:["Copies only changed files","A complete copy of all data regardless of changes","A backup stored on the same device","An automated daily backup"],ans:1},
+      {q:"What is an incremental backup?",opts:["A full copy of all data","Copies only new files and those changed since the last backup","A cloud backup","A backup of the operating system only"],ans:1},
+      {q:"What is RAID?",opts:["A type of malware","A backup approach where disk contents are replicated on a second disk","A firewall technique","A type of encryption"],ans:1},
+      {q:"What is an AUP?",opts:["A type of malware","A collection of rules users must follow","A firewall rule","A backup schedule"],ans:1},
+      {q:"What is recovery?",opts:["Making a copy of data","Restoring data or system states from a backup copy","Updating anti-malware","Encrypting data"],ans:1},
+      {q:"Which of these is appropriate behaviour under an AUP?",opts:["Plugging in an unknown USB stick","Installing software downloaded from the web","Locking the screen before leaving a computer","Accessing social media at work"],ans:2},
+      {q:"What is the benefit of RAID?",opts:["Faster internet speeds","If one disk fails the other takes over without the server shutting down","It encrypts data automatically","It prevents phishing attacks"],ans:1},
+    ],
+    fill:[
+      {q:"A ___ backup makes a complete copy of all data.",blank:"full",before:"A ",after:" backup makes a complete copy of all data."},
+      {q:"An ___ backup copies only new files and those changed since the last backup.",blank:"incremental",before:"An ",after:" backup copies only new files and those changed since the last backup."},
+      {q:"In RAID, the contents of each hard disk are ___ on a second disk.",blank:"replicated",before:"In RAID, the contents of each hard disk are ",after:" on a second disk."},
+      {q:"An AUP is a collection of ___ that users are required to follow.",blank:"rules",before:"An AUP is a collection of ",after:" that users are required to follow."},
+      {q:"Recovery is the process of restoring data from a ___ copy.",blank:"backup",before:"Recovery is the process of restoring data from a ",after:" copy."},
+    ],
+    writing:[
+      {q:"Give two reasons an organisation should have an AUP.",ans:"(1) It makes users aware of what is and is not acceptable behaviour, reducing the risk of social engineering attacks. (2) It stops them wasting time and network bandwidth on personal activities."},
+      {q:"Explain the difference between a full backup and an incremental backup.",ans:"A full backup makes a complete copy of all data regardless of whether it has changed since the last backup. An incremental backup only copies new files and those that have changed since the last backup, which takes less time and storage space."},
+      {q:"Describe how RAID protects an organisation's data.",ans:"In RAID, the contents of each hard disk on a server are replicated on a second disk. Should one disk fail, the other springs into action, allowing the failed disk to be swapped out without the server having to be shut down, meaning data is not lost."},
+    ],
+    exam:[
+      {q:"Give two reasons an organisation should have an AUP.",marks:2,ans:"(1) It makes users aware of what is and is not acceptable behaviour. (2) It stops them wasting time and network bandwidth on personal activities. (Having an AUP also helps meet legal liability to keep personal data secure.)"},
+      {q:"Explain the difference between a full backup and an incremental backup.",marks:2,ans:"A full backup makes a complete copy of all data regardless of whether it has changed (1 mark). An incremental backup only copies files that are new or have changed since the last backup (1 mark)."},
+      {q:"Describe how RAID protects an organisation from data loss.",marks:3,ans:"RAID replicates the contents of each hard disk on a second disk (1 mark). If one disk fails, the second disk takes over immediately (1 mark), meaning the server does not need to be shut down and data is not lost (1 mark)."},
+    ]
+  },
+  ip1:{
+    mcq:[
+      {q:"How long does copyright last after the death of the copyright holder?",opts:["20 years","50 years","70 years","100 years"],ans:2},
+      {q:"How long does a patent protect an invention?",opts:["10 years","20 years","50 years","70 years"],ans:1},
+      {q:"How long does a trademark registration last?",opts:["5 years","10 years","20 years","70 years"],ans:1},
+      {q:"What does the ® symbol mean?",opts:["Copyright protected","Officially registered trademark","Patent pending","Royalty free"],ans:1},
+      {q:"What is a Creative Commons licence?",opts:["Permits others to use the work under certain conditions","Gives exclusive rights to the creator","Applies only to software","Prevents any use without payment"],ans:0},
+      {q:"What does IP stand for?",opts:["Internet Protocol","Intellectual Property","Internal Process","Integrated Program"],ans:1},
+      {q:"What protects intellectual property in the UK?",opts:["Data Protection Act 2018","Copyright Designs and Patent Act 1988","Computer Misuse Act 1990","WEEE Regulations"],ans:1},
+      {q:"Is copyright automatic?",opts:["No — you must register and pay a fee","Yes — it is automatic with no need to register","Only for software","Only for published works"],ans:1},
+    ],
+    fill:[
+      {q:"Copyright lasts for ___ years after the death of the copyright holder.",blank:"70",before:"Copyright lasts for ",after:" years after the death of the copyright holder."},
+      {q:"A patent protects an invention for ___ years.",blank:"20",before:"A patent protects an invention for ",after:" years."},
+      {q:"Trademark registration lasts for ___ years.",blank:"10",before:"Trademark registration lasts for ",after:" years."},
+      {q:"IP is protected by the Copyright Designs and Patent Act ___.",blank:"1988",before:"IP is protected by the Copyright Designs and Patent Act ",after:"."},
+      {q:"The ___ symbol indicates that an artefact is copyrighted.",blank:"©",before:"The ",after:" symbol indicates that an artefact is copyrighted."},
+    ],
+    writing:[
+      {q:"Give two reasons a company may decide to register and use a trademark to protect its logo.",ans:"(1) So that the company can take legal action against anyone who uses its logo without permission. (2) To put the ® symbol next to its logo to indicate ownership and deter others from copying it."},
+      {q:"Mandeep is a software developer who has developed a new mobile phone app. Describe two ways Mandeep can protect his intellectual property.",ans:"(1) The app is automatically protected by copyright as a computer program — Mandeep does not need to register. (2) Mandeep could apply for a patent to protect the unique invention/method used in the app, giving him exclusive rights for 20 years."},
+      {q:"Explain the difference between a patent and copyright.",ans:"Copyright protects creative works such as novels, programs and music, and is automatic. A patent protects new inventions and must be applied for — the applicant must prove the invention is unique. Patents last 20 years; copyright lasts 70 years after the creator's death."},
+    ],
+    exam:[
+      {q:"Give two reasons a company may decide to register and use a trademark to protect its logo.",marks:2,ans:"(1) So that the company can take legal action against anyone who uses its logo without permission (1 mark). (2) To put the ® symbol next to its logo to indicate ownership (1 mark)."},
+      {q:"Mandeep is a software developer. He has developed a new mobile phone app.\n\nDescribe two ways Mandeep can protect his intellectual property.",marks:4,ans:"(1) Copyright — the app is automatically protected as a computer program; no registration needed; gives Mandeep exclusive rights to publish and sell (2 marks). (2) Patent — Mandeep can apply for a patent to protect the unique method/invention in the app, giving exclusive rights for 20 years (2 marks)."},
+    ]
+  },
+  ip2:{
+    mcq:[
+      {q:"What is open-source software?",opts:["Software you must pay for","Software distributed with a licence allowing anyone to use, view, modify and share the source code","Software owned by a single company","Software that cannot be modified"],ans:1},
+      {q:"What is proprietary software?",opts:["Free software anyone can modify","Software owned by an individual or company with protected source code","Software with no copyright","Open-source software"],ans:1},
+      {q:"Which is an example of open-source software?",opts:["Microsoft Windows","iTunes","Linux","Adobe Photoshop"],ans:2},
+      {q:"Which is an example of proprietary software?",opts:["Firefox","Android","Apache","Microsoft Windows"],ans:3},
+      {q:"What is a disadvantage of proprietary software?",opts:["It is not tested","Users cannot access the source code","It is free","It has no support"],ans:1},
+      {q:"What is a disadvantage of open-source software?",opts:["It costs a lot","May not be bug-free or fully tested","No community support","Cannot be installed on multiple machines"],ans:1},
+      {q:"Who develops and maintains open-source software?",opts:["A single company","A paid developer team","A community of enthusiasts","The government"],ans:2},
+    ],
+    fill:[
+      {q:"Open-source software is distributed with a licence allowing anyone to ___ and share the source code.",blank:"modify",before:"Open-source software is distributed with a licence allowing anyone to use, view, ",after:" and share the source code."},
+      {q:"Proprietary software source code is protected by ___ law.",blank:"copyright",before:"Proprietary software source code is protected by ",after:" law."},
+      {q:"Linux, Firefox and Android are examples of ___ software.",blank:"open-source",before:"Linux, Firefox and Android are examples of ",after:" software."},
+      {q:"Microsoft Windows and MacOS are examples of ___ software.",blank:"proprietary",before:"Microsoft Windows and MacOS are examples of ",after:" software."},
+      {q:"Open-source software is supported by a community of ___.",blank:"enthusiasts",before:"Open-source software is supported by a community of ",after:"."},
+    ],
+    writing:[
+      {q:"Annette purchases a proprietary software licence. List five conditions of use that will be specified in the licence agreement.",ans:"(1) The number of computers the software can be installed on. (2) How many people can use the software at the same time. (3) How long the licence is valid. (4) Which settings the software can be used in (educational, commercial, private). (5) Whether the user must agree to allow automatic updates."},
+      {q:"Give two advantages and two disadvantages of open-source software.",ans:"Advantages: (1) Users can access and modify the source code. (2) Mostly free to use and can be installed on any number of machines. Disadvantages: (1) May not be fully tested or bug-free. (2) May need specialist knowledge to install."},
+      {q:"Explain why a business might choose proprietary software over open-source software.",ans:"Proprietary software is thoroughly tested by developers before release and is supported by a dedicated team, meaning bugs and vulnerabilities are patched quickly. It also has extensive third-party support (books, tutorials) making it easier to train staff."},
+    ],
+    exam:[
+      {q:"Annette purchases a proprietary software licence.\n\nList five conditions of use that will be specified in the licence agreement.",marks:5,ans:"Any five from: (1) The number of computers the software can be installed on. (2) How many people can use the software at the same time. (3) How long the licence is valid. (4) Which settings it can be used in (educational, commercial, private). (5) Whether the user must agree to allow automatic updates. (1 mark each.)"},
+      {q:"Describe two advantages of open-source software over proprietary software.",marks:4,ans:"(1) Users have access to the source code — they can view, modify and distribute it, allowing customisation (2 marks). (2) Open-source software can be installed on any number of machines at the same time at no cost, unlike proprietary software which is usually licensed per user/per machine (2 marks)."},
+    ]
+  },
+  ai:{
+    mcq:[
+      {q:"What is AI?",opts:["Any computer program","Computer systems capable of performing tasks that typically require human intelligence","A type of malware","A database system"],ans:1},
+      {q:"What is machine learning?",opts:["Programming robots manually","A subset of AI where algorithms learn from data patterns","A type of encryption","A backup method"],ans:1},
+      {q:"What is narrow AI?",opts:["AI that can do any task","AI designed for a single task or limited range of tasks","AI that has human-level intelligence","AI used only in robots"],ans:1},
+      {q:"What is algorithmic bias?",opts:["When AI systems are too slow","When AI algorithms make prejudiced decisions that discriminate against certain individuals","When encryption fails","When a firewall blocks valid traffic"],ans:1},
+      {q:"Which is an example of narrow AI?",opts:["General human reasoning","Email spam filters","A backup system","A firewall"],ans:1},
+      {q:"What can cause algorithmic bias?",opts:["Fast processors","Biased training data","Strong encryption","Good firewall rules"],ans:1},
+      {q:"Who might be accountable when an AI system goes wrong?",opts:["Only the user","Only the creator","The creator, data supplier, or user of the algorithm","No one"],ans:2},
+    ],
+    fill:[
+      {q:"Machine learning is a ___ of AI.",blank:"subset",before:"Machine learning is a ",after:" of AI."},
+      {q:"Narrow AI is designed to perform a ___ task or limited range of tasks.",blank:"single",before:"Narrow AI is designed to perform a ",after:" task or limited range of tasks."},
+      {q:"___ bias occurs when AI algorithms make prejudiced decisions.",blank:"Algorithmic",before:"",after:" bias occurs when AI algorithms make prejudiced decisions."},
+      {q:"The ___ nature of AI systems makes it difficult to determine who is accountable.",blank:"black-box",before:"The ",after:" nature of AI systems makes it difficult to determine who is accountable."},
+      {q:"Robots are programmable machines that interact with the physical world via sensors and ___.",blank:"actuators",before:"Robots are programmable machines that interact with the physical world via sensors and ",after:"."},
+    ],
+    writing:[
+      {q:"Explain how machine learning can help a voice recognition system improve over time.",ans:"A machine-learning system learns by looking for rules and patterns in real-time data. Over time, it learns to differentiate a human voice from background noise and to recognise command words, getting progressively better at the task without having specific rules set out in its program."},
+      {q:"A company uses a machine-learning algorithm to shortlist job applicants. Despite no shortage of qualified female applicants, none are shortlisted. Explain how this could happen.",ans:"The algorithm may have been trained on biased historical data where most successful candidates were male, causing it to discriminate against female applicants. Alternatively, developers may have unintentionally incorporated their own prejudices into the algorithm's design, resulting in algorithmic bias."},
+      {q:"Explain the 'black-box' problem in AI and why it matters.",ans:"The black-box nature of AI means it is difficult to see how the system reached a decision. This makes it hard to determine who is accountable when things go wrong — it could be the creator of the algorithm, the supplier of the training data, or the user who overrode the system's judgement."},
+    ],
+    exam:[
+      {q:"One problem with voice recognition software used by digital assistants is that it can be confused by background noise.\n\nDescribe how machine learning can help overcome this problem.",marks:3,ans:"Over time, a machine-learning system learns to differentiate a human voice from background noise (1 mark) and to recognise command words (1 mark) by looking for rules and patterns in real-time data, getting progressively better without specific rules being programmed in (1 mark)."},
+      {q:"A multinational company uses a machine-learning algorithm to shortlist applicants for software developer jobs. Despite there being no shortage of excellent female applicants, none are shortlisted by the algorithm.\n\nExplain how this could happen.",marks:2,ans:"The dataset used to train the AI system may itself be biased — for example, if historical data shows mostly male successful applicants (1 mark). The developers may have unintentionally incorporated their own prejudices and preconceptions into the algorithm (1 mark)."},
+    ]
+  }
+};
+
+/* ─────────────────────────────────────
+   QUIZ ENGINE
+───────────────────────────────────── */
+let curPage='', curMode='', questions=[], answers={}, checked={};
+
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+
+function startQuiz(page, mode) {
+  curPage=page; curMode=mode; lastPage=page;
+  const b=QB[page];
+  let qs=[];
+  if(mode==='mcq')     qs=shuffle(b.mcq).slice(0,Math.min(12,b.mcq.length)).map(q=>({...q,type:'mcq'}));
+  else if(mode==='writing') qs=shuffle(b.writing).slice(0,b.writing.length).map(q=>({...q,type:'writing'}));
+  else if(mode==='fill')    qs=shuffle(b.fill).slice(0,b.fill.length).map(q=>({...q,type:'fill'}));
+  else if(mode==='exam')    qs=b.exam.map(q=>({...q,type:'exam'}));
+  else {
+    const m=shuffle(b.mcq).slice(0,4).map(q=>({...q,type:'mcq'}));
+    const f=shuffle(b.fill).slice(0,4).map(q=>({...q,type:'fill'}));
+    const w=shuffle(b.writing).slice(0,4).map(q=>({...q,type:'writing'}));
+    qs=shuffle([...m,...f,...w]);
+  }
+  questions=qs; answers={}; checked={};
+  const titles={env1:'Environmental Issues 1',env2:'Environmental Issues 2',legislation:'Legislation',personaldata:'Personal Data',threats1:'Threats to Digital Systems 1',threats2:'Threats to Digital Systems 2',threats3:'Threats to Digital Systems 3',protect1:'Protecting Systems 1',protect2:'Protecting Systems 2',ip1:'Intellectual Property 1',ip2:'Intellectual Property 2',ai:'Artificial Intelligence'};
+  const mn={mcq:'Multiple Choice',writing:'Writing Questions',fill:'Fill in the Blanks',mix:'Mix of Everything',exam:'📋 Exam Style Questions'};
+  document.getElementById('qtitle').textContent=titles[page]+' — '+(mode==='exam'?'Exam Style':mn[mode]);
+  document.getElementById('qsubtitle').textContent=(mode==='exam'?'These are real exam-style questions from the workbook. ':'')+''+qs.length+' questions';
+  document.getElementById('scorescreen').style.display='none';
+  document.getElementById('qquestions').style.display='block';
+  document.getElementById('qnav').style.display='block';
+  document.getElementById('qfill').style.width='0%';
+  renderQ();
+  sp('quizpage',null);
+}
+
+function renderQ(){
+  const c=document.getElementById('qquestions');
+  c.innerHTML='';
+  questions.forEach((q,i)=>{
+    const card=document.createElement('div');
+    card.className='qcard'+(q.type==='exam'?' exam-card':'');
+    card.id='qc'+i;
+
+    const num=document.createElement('div');
+    num.className='qnum'+(q.type==='exam'?' exam-label':'');
+    num.textContent=(q.type==='exam'?'📋 Exam Question ':'Question ')+(i+1)+' of '+questions.length;
+    card.appendChild(num);
+
+    if(q.marks){
+      const mk=document.createElement('div');
+      mk.className='qmarks';
+      mk.textContent='('+q.marks+' mark'+(q.marks>1?'s':'')+')';
+      card.appendChild(mk);
+    }
+
+    const qt=document.createElement('div');
+    qt.className='qtext';
+    if(q.type==='fill'){
+      qt.innerHTML=(q.before||'')+'<input class="binput" id="bi'+i+'" placeholder="___" type="text">'+(q.after||'');
+    } else {
+      // Handle newlines in exam questions
+      qt.innerHTML = (q.q||'').replace(/\n/g,'<br>');
+    }
+    card.appendChild(qt);
+
+    if(q.type==='mcq'){
+      q.opts.forEach((o,oi)=>{
+        const opt=document.createElement('div');
+        opt.className='mopt'; opt.id='op'+i+'_'+oi; opt.textContent=o;
+        opt.onclick=()=>doMCQ(i,oi,q.ans);
+        card.appendChild(opt);
+      });
+    } else if(q.type==='writing'||q.type==='exam'){
+      const ta=document.createElement('textarea');
+      ta.className='qta'; ta.placeholder='Write your answer here...'; ta.id='ta'+i;
+      if(q.type==='exam') ta.style.minHeight='120px';
+      card.appendChild(ta);
+      const cb=document.createElement('button');
+      cb.className='chkbtn'; cb.textContent=q.type==='exam'?'Show Mark Scheme':'Show Model Answer';
+      cb.onclick=()=>revealAns(i,q.ans,q.type==='exam');
+      card.appendChild(cb);
+    } else if(q.type==='fill'){
+      const cb=document.createElement('button');
+      cb.className='chkbtn'; cb.textContent='Check Answer';
+      cb.onclick=()=>checkFill(i,q.blank);
+      card.appendChild(cb);
+    }
+
+    const rev=document.createElement('div');
+    rev.className='arev'; rev.id='rev'+i;
+    card.appendChild(rev);
+    c.appendChild(card);
+  });
+
+  const sub=document.createElement('button');
+  sub.className='subbtn';
+  const allWrite=questions.every(q=>q.type==='writing'||q.type==='exam');
+  sub.textContent=allWrite?'Finish & Review →':'See My Score →';
+  sub.onclick=showScore;
+  c.appendChild(sub);
+}
+
+function doMCQ(i,chosen,correct){
+  if(checked[i]) return;
+  checked[i]=true; answers[i]=chosen===correct?1:0;
+  document.querySelectorAll('[id^="op'+i+'_"]').forEach(el=>{
+    const oi=parseInt(el.id.split('_')[1]);
+    el.classList.add(oi===correct?'correct':(oi===chosen?'wrong':'reveal'));
+    el.style.pointerEvents='none';
+  });
+  eliFeedback(chosen===correct);
+  updateProg();
+}
+
+function revealAns(i,ans,isExam){
+  const r=document.getElementById('rev'+i);
+  r.style.display='block';
+  r.innerHTML=(isExam?'<strong>📋 Mark Scheme:</strong> ':'<strong>Model answer:</strong> ')+(ans||'');
+  answers[i]=1; updateProg();
+}
+
+function checkFill(i,correct){
+  if(checked[i]) return; checked[i]=true;
+  const inp=document.getElementById('bi'+i);
+  const ok=inp.value.trim().toLowerCase()===correct.toLowerCase();
+  answers[i]=ok?1:0;
+  const r=document.getElementById('rev'+i);
+  r.style.display='block';
+  if(ok){inp.classList.add('cb');r.innerHTML='✔ Correct!';r.style.background='#e6f4ea';}
+  else{inp.classList.add('wb');r.innerHTML='✘ Correct answer: <strong>'+correct+'</strong>';r.style.background='#fdf0ee';r.style.borderLeftColor='var(--rust)';}
+  inp.disabled=true;
+  eliFeedback(ok);
+  updateProg();
+}
+
+function updateProg(){
+  const d=Object.keys(answers).length;
+  document.getElementById('qfill').style.width=(d/questions.length*100)+'%';
+}
+
+function showScore(){
+  const scoreable=questions.filter(q=>q.type==='mcq'||q.type==='fill');
+  let correct=0;
+  scoreable.forEach((_,i)=>{if(answers[i]===1) correct++;});
+  const total=scoreable.length;
+  document.getElementById('qquestions').style.display='none';
+  document.getElementById('qnav').style.display='none';
+  const ss=document.getElementById('scorescreen');
+  ss.style.display='block';
+  if(total>0){
+    const pct=Math.round(correct/total*100);
+    document.getElementById('scorenum').textContent=correct+' / '+total;
+    const msgs=["Don't worry, we all learn at different speeds! Keep practising! 🦊","Good effort! Keep revising with Eli! 🦊","Great work! Almost there! 📚","Perfect score! Eli is so proud! 🦊🎉"];
+    const msg=msgs[pct===100?3:pct>=75?2:pct>=50?1:0];
+    document.getElementById('scoremsg').textContent=msg;
+    eliSpeak(pct===100?'Brilliant! A perfect score! I am so proud of you!':pct>=75?'Brilliant! Nearly there!':'Don\'t worry, we all learn at different speeds!');
+  } else {
+    document.getElementById('scorenum').textContent='✓';
+    document.getElementById('scoremsg').textContent="You've completed the questions! Review your answers and the mark scheme above.";
+    eliSpeak('Brilliant! You gave those exam questions a great go!');
+  }
+  window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
